@@ -1,0 +1,1 @@
+# Anton Bjäreborn's diary
