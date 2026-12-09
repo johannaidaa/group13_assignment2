@@ -1,4 +1,4 @@
-# Assignment 2: *the name of your group*
+# Assignment 2: _the name of your group_
 
 <!--
 The group's report: 1–2 pages, in your own words. Keep the headings, and replace each comment with your text.
@@ -6,11 +6,11 @@ Write as you go: notes from each phase are much easier to turn into a report tha
 each phase asks you to note down.
 -->
 
-| Member | Part |
-|---|---|
-| *name* | *scoring, game or app* |
-| *name* | |
-| *name* | |
+| Member | Part                   |
+| ------ | ---------------------- |
+| _name_ | _scoring, game or app_ |
+| _name_ |                        |
+| _name_ |                        |
 
 ## What we found
 
@@ -19,6 +19,31 @@ Phase 1. The code as you got it: the four layers (scoring, dice, state, user int
 one is, the smells you found (by name, with the line), what makes the code hard to test, and
 the bugs you found by playing and by reading.
 -->
+
+The smells:
+
+- Variables cannot
+- All of the functions and classes are in
+- d = dice, h = hold, r = rolls, sc = scoring.
+
+The layers:
+
+- Multiple classes within the same file. Better approach and less overwhelming if it is divided in multiple class files.
+- action_roll(self), the rolls.
+- old_bonus(self), is not being called yet.
+- action_score(self),
+- calc(self, c, d), assuming that scoring means the calculations
+- action_hold(self, i), holds the die.
+- action_score(self), does three different things: it interacts with the scoreboard when the turn is finished, creates a new turn (creates the die and is also checking the turn).
+- cats, faces, EndScreen(ModalScreen)-class, compose(self), on_mount(self) and more are part of an user interface.
+
+Bugs found by playing:
+
+- You do not get additional 50 points when getting exactly 63 points on the upper section.
+
+Why makes the code hard to test?
+
+-
 
 ## How we worked
 
@@ -38,8 +63,8 @@ show, and what they do not.
 -->
 
 | Measure | `before` | `after` |
-|---|---|---|
-| | | |
+| ------- | -------- | ------- |
+|         |          |         |
 
 ## The new feature
 
