@@ -18,3 +18,8 @@ def test_msg_when_trying_to_roll_dice_with_no_rolls_left(play):
     screen = play([1, 2, 3, 4, 5, 1, 2, 3, 4, 5, 1, 2, 3, 4, 5], roll() + roll() + roll() + roll())
 
     assert screen.status == "No rolls left: choose a category and press enter."
+
+def test_msg_when_trying_to_pick_an_already_chosen_category(play):
+    screen = play([1, 2, 3, 4, 5, 1, 2, 3, 4, 5], roll() + choose("Ones") + roll() + choose("Ones"))
+
+    assert screen.status == "Ones is already used. Choose another category."
