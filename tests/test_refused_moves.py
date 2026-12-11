@@ -13,3 +13,8 @@ def test_msg_when_trying_to_hold_dice_with_no_roll_left(play):
         [1, 2, 3, 4, 5, 1, 2, 3, 4, 5, 1, 2, 3, 4, 5] , roll() + roll() + roll() + hold(1))
 
     assert screen.status == "No rolls left: choose a category."
+
+def test_msg_when_trying_to_roll_dice_with_no_rolls_left(play):
+    screen = play([1, 2, 3, 4, 5, 1, 2, 3, 4, 5, 1, 2, 3, 4, 5], roll() + roll() + roll() + roll())
+
+    assert screen.status == "No rolls left: choose a category and press enter."
