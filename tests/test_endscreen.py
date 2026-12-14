@@ -13,7 +13,7 @@ def test_a_whole_game_to_the_end_screen(play):
             actions += roll()
             actions += choose(category)
 
-    # Three rolls per round
+    # Three rolls per round (in total 15 rounds)
     screen = play(([1, 1, 1, 1, 1] * 3) * 15, actions)
 
     assert screen.final is not None

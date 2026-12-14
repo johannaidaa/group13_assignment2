@@ -40,7 +40,7 @@ ROWS = [
 ]
 
 # The parts of the end screen the helper reads, by id.
-END = ["final", "details", "verdict"]
+END = ["final", "details", "verdict", "title"]
 
 
 @dataclass
@@ -56,6 +56,7 @@ class Screen:
     final: str | None = None  # the end screen: the final score, or None while the game goes on
     details: str | None = None  # the end screen: the upper section and the bonus
     verdict: str | None = None  # the end screen: what the game says about the score
+    title: str | None = None # the end screen: telling the user that the game is over.
 
 
 def roll() -> list[str]:
