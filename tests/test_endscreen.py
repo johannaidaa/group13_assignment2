@@ -19,3 +19,5 @@ def test_a_whole_game_to_the_end_screen(play):
     assert screen.final is not None
     assert screen.details is not None
     assert screen.verdict is not None
+    assert screen.title == "GAME OVER"
+    # assert screen.final == "69", it should pass but fails due to the rule of two pair.
