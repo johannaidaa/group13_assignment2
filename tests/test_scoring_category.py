@@ -37,3 +37,10 @@ def test_fives_scores_only_fives(play):
     assert screen.scores["Fives"] == "10"
     assert screen.scores["Total"] == "10"
     assert screen.status == "Fives: 10 points."
+
+def test_sixes_scores_only_sixes(play):
+    screen = play([6, 2, 6, 4, 6], roll() + choose("Sixes"))
+
+    assert screen.scores["Sixes"] == "18"
+    assert screen.scores["Total"] == "18"
+    assert screen.status == "Sixes: 18 points."
