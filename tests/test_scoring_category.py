@@ -44,3 +44,10 @@ def test_sixes_scores_only_sixes(play):
     assert screen.scores["Sixes"] == "18"
     assert screen.scores["Total"] == "18"
     assert screen.status == "Sixes: 18 points."
+
+def test_one_pair_scores_only_one_pair(play):
+    screen = play([1, 2, 3, 4, 4], roll() + choose("One pair"))
+
+    assert screen.scores["One pair"] == "8"
+    assert screen.scores["Total"] == "8"
+    assert screen.status == "One pair: 8 points."
