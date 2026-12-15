@@ -51,3 +51,11 @@ def test_one_pair_scores_only_one_pair(play):
     assert screen.scores["One pair"] == "8"
     assert screen.scores["Total"] == "8"
     assert screen.status == "One pair: 8 points."
+
+def test_one_pair_with_two_different_pairs(play):
+    # Bug: The game should score the highest pair, but it scores the lowest pair instead.
+    screen = play([1, 2, 2, 5, 5], roll() + choose("One pair"))
+
+    assert screen.scores["One pair"] == "4"
+    assert screen.scores["Total"] == "4"
+    assert screen.status == "One pair: 4 points."
