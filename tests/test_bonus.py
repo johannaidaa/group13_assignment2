@@ -3,22 +3,18 @@
 from helper import ROWS, choose, roll
 
 
-def iterate_categories(categories):
-    actions = []
-
-    for category in categories:
-        actions += roll()
-        actions += choose(category)
-
-    return actions
-
-
-def test_get_the_bonus_when_over_63_points(play):
+def iterate_categories():
     actions = []
 
     for category in ROWS[:6]:
         actions += roll()
         actions += choose(category)
+
+    return actions
+
+def test_get_the_bonus_when_over_63_points(play):
+
+    actions = iterate_categories()
 
     screen = play([1, 1, 1, 1, 1,
                    2, 2, 2, 2, 2,
@@ -33,11 +29,8 @@ def test_get_the_bonus_when_over_63_points(play):
     assert screen.scores["Total"] == "155"
 
 def test_get_the_bonus_when_63_points(play):
-    actions = []
 
-    for category in ROWS[:6]:
-        actions += roll()
-        actions += choose(category)
+    actions = iterate_categories()
 
     screen = play([1, 1, 1, 2, 3,
                    2, 2, 2, 3, 4,
