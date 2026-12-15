@@ -9,7 +9,6 @@ def test_a_whole_game_to_the_end_screen(play):
 
     for category in ROWS:
         if category not in ["Sum", "Bonus", "Total"]:
-            screen = play([1, 1, 1, 1, 1], roll() + choose(category))
             actions += roll()
             actions += choose(category)
 
