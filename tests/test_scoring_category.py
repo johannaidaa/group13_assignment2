@@ -66,3 +66,10 @@ def test_two_pairs_scores_only_two_pairs(play):
     assert screen.scores["Two pairs"] == "14"
     assert screen.scores["Total"] == "14"
     assert screen.status == "Two pairs: 14 points."
+
+def test_three_of_a_kind_scores_only_three_of_a_kind(play):
+    screen = play([1, 2, 2, 2, 5], roll() + choose("Three of a kind"))
+
+    assert screen.scores["Three of a kind"] == "6"
+    assert screen.scores["Total"] == "6"
+    assert screen.status == "Three of a kind: 6 points."
