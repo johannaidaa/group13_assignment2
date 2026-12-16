@@ -101,3 +101,7 @@ def test_full_house_scores_only_full_house(play):
     assert screen.scores["Full house"] == "13"
     assert screen.scores["Total"] == "13"
     assert screen.status == "Full house: 13 points."
+
+# The Chance category test is in tests/test_characterisation.py
+
+
