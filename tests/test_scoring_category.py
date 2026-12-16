@@ -73,3 +73,10 @@ def test_three_of_a_kind_scores_only_three_of_a_kind(play):
     assert screen.scores["Three of a kind"] == "6"
     assert screen.scores["Total"] == "6"
     assert screen.status == "Three of a kind: 6 points."
+
+def test_four_of_a_kind_scores_only_four_of_a_kind(play):
+    screen = play([1, 2, 2, 2, 2], roll() + choose("Four of a kind"))
+
+    assert screen.scores["Four of a kind"] == "8"
+    assert screen.scores["Total"] == "8"
+    assert screen.status == "Four of a kind: 8 points."
