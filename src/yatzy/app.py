@@ -9,6 +9,7 @@ from textual.containers import Horizontal, Vertical
 from textual.screen import ModalScreen
 from textual.widgets import DataTable, Footer, Header, Static
 from yatzy.scoring import calc
+from yatzy.game import Game
 
 # the categories
 cats = [
