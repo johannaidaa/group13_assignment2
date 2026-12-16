@@ -87,3 +87,10 @@ def test_small_straight_scores_only_small_straight(play):
     assert screen.scores["Small straight"] == "15"
     assert screen.scores["Total"] == "15"
     assert screen.status == "Small straight: 15 points."
+
+def test_large_straight_scores_only_large_straight(play):
+    screen = play([2, 3, 4, 5, 6], roll() + choose("Large straight"))
+
+    assert screen.scores["Large straight"] == "20"
+    assert screen.scores["Total"] == "20"
+    assert screen.status == "Large straight: 20 points."
