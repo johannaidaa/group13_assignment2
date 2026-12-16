@@ -80,3 +80,10 @@ def test_four_of_a_kind_scores_only_four_of_a_kind(play):
     assert screen.scores["Four of a kind"] == "8"
     assert screen.scores["Total"] == "8"
     assert screen.status == "Four of a kind: 8 points."
+
+def test_small_straight_scores_only_small_straight(play):
+    screen = play([1, 2, 3, 4, 5], roll() + choose("Small straight"))
+
+    assert screen.scores["Small straight"] == "15"
+    assert screen.scores["Total"] == "15"
+    assert screen.status == "Small straight: 15 points."
