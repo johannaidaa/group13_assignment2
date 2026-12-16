@@ -94,3 +94,10 @@ def test_large_straight_scores_only_large_straight(play):
     assert screen.scores["Large straight"] == "20"
     assert screen.scores["Total"] == "20"
     assert screen.status == "Large straight: 20 points."
+
+def test_full_house_scores_only_full_house(play):
+    screen = play([2, 2, 3, 3, 3], roll() + choose("Full house"))
+
+    assert screen.scores["Full house"] == "13"
+    assert screen.scores["Total"] == "13"
+    assert screen.status == "Full house: 13 points."
