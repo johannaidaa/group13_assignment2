@@ -104,4 +104,11 @@ def test_full_house_scores_only_full_house(play):
 
 # The Chance category test is in tests/test_characterisation.py
 
+def test_yatzy_scores_only_yatzy(play):
+    screen = play([6, 6, 6, 6, 6], roll() + choose("Yatzy"))
+
+    assert screen.scores["Yatzy"] == "50"
+    assert screen.scores["Total"] == "50"
+    assert screen.status == "Yatzy: 50 points."
+
 
