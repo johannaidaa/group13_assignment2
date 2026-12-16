@@ -59,3 +59,10 @@ def test_one_pair_with_two_different_pairs(play):
     assert screen.scores["One pair"] == "4"
     assert screen.scores["Total"] == "4"
     assert screen.status == "One pair: 4 points."
+
+def test_two_pairs_scores_only_two_pairs(play):
+    screen = play([1, 2, 2, 5, 5], roll() + choose("Two pairs"))
+
+    assert screen.scores["Two pairs"] == "14"
+    assert screen.scores["Total"] == "14"
+    assert screen.status == "Two pairs: 14 points."
