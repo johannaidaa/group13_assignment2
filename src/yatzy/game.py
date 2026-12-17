@@ -17,5 +17,3 @@ class Game:
         self.sc = {}
         self.turn = 1
         self.msg = "A new game. Press space to roll the dice."
-        self.query_one(DataTable).move_cursor(row=0)
-        self.show()
