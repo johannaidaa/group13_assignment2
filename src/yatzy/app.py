@@ -99,12 +99,6 @@ class YatzyApp(App):
 
     def __init__(self):
         super().__init__()
-        self.d = [0, 0, 0, 0, 0]
-        self.h = [False, False, False, False, False]
-        self.r = 3
-        self.sc = {}
-        self.turn = 1
-        self.msg = ""
 
         self.game = Game()
 
@@ -146,20 +140,7 @@ class YatzyApp(App):
         self.new_game()
 
     def action_roll(self):
-        if self.r == 0:
-            self.msg = "No rolls left: choose a category and press enter."
-            self.show()
-            return
-        if self.turn > 15:
-            return
-        for i in range(5):
-            if not self.h[i]:
-                self.d[i] = random.randint(1, 6)
-        self.r = self.r - 1
-        if self.r == 0:
-            self.msg = "Choose a category and press enter."
-        else:
-            self.msg = "Hold dice with 1-5 and roll again, or score."
+        self.game.action_roll()
         self.show()
 
     def action_hold(self, i):
