@@ -36,7 +36,7 @@ class Game:
             self.msg = "Hold dice with 1-5 and roll again, or score."
         # show()
 
-    def action_hold(self, i):
+    def action_hold(self, i): # Holding
         # you can only hold after the first roll
         if self.r == 3:
             self.msg = "Roll the dice first."

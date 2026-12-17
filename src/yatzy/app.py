@@ -169,20 +169,25 @@ class YatzyApp(App):
             self.msg = c + " is already used. Choose another category."
             self.show()
             return
-        p = calc(c, self.d)
+
+        # calc
+        p = calc(c, self.d) # p = points
         self.sc[c] = p
         if p == 0:
             self.msg = c + ": 0 points. A sacrifice."
         else:
             self.msg = c + ": " + str(p) + " points."
+        
         # new turn
         self.turn = self.turn + 1
         self.r = 3
         self.h = [False, False, False, False, False]
         self.d = [0, 0, 0, 0, 0]
         self.show()
+
+        # checking bonus if turn is over 15 and if it passes the bonus requirements.
         if self.turn > 15:
-            u = 0
+            u = 0 # u = uppersection.
             for x in cats[:6]:
                 u = u + self.sc[x]
             tot = 0
