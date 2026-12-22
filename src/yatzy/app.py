@@ -1,7 +1,5 @@
 """Yatzy in the terminal."""
 
-import random
-
 from rich.text import Text
 from textual.app import App, ComposeResult
 from textual.binding import Binding
@@ -150,52 +148,29 @@ class YatzyApp(App):
 
     def action_score(self):  # noqa: C901
         t = self.query_one(DataTable)
-        c = cats[0]
         row = t.cursor_row
         # the rows Sum and Bonus are between the sections
-        if row < 6:
-            c = cats[row]
-        elif row == 6 or row == 7 or row == 17:
-            self.msg = "Choose a category, not a sum."
-            self.show()
-            return
-        else:
-            c = cats[row - 2]
-        if self.r == 3:
-            self.msg = "Roll the dice first."
-            self.show()
-            return
-        if c in self.sc:
-            self.msg = c + " is already used. Choose another category."
-            self.show()
+        result = self.game.check_category(row, cats)
+        self.show()
+
+        if result is None:
             return
 
         # calc
-        p = calc(c, self.d) # p = points
-        self.sc[c] = p
-        if p == 0:
-            self.msg = c + ": 0 points. A sacrifice."
-        else:
-            self.msg = c + ": " + str(p) + " points."
+        self.game.calculate_category(result)
         
         # new turn
-        self.turn = self.turn + 1
-        self.r = 3
-        self.h = [False, False, False, False, False]
-        self.d = [0, 0, 0, 0, 0]
+        self.game.new_turn()
         self.show()
 
         # checking bonus if turn is over 15 and if it passes the bonus requirements.
-        if self.turn > 15:
-            u = 0 # u = uppersection.
-            for x in cats[:6]:
-                u = u + self.sc[x]
-            tot = 0
-            for x in self.sc:
-                tot = tot + self.sc[x]
+        if self.game.check_end():
+            u = self.game.calculate_uppersection(cats)
+            tot = self.game.calculate_total()
+
             # bonus if 63 or more
-            if u > 63:
-                tot = tot + 50
+            if self.game.check_bonus(u):
+                self.game.get_bonus(tot)
             self.push_screen(EndScreen(tot, u, u > 63))
 
     def on_data_table_row_selected(self, event):
