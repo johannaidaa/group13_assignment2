@@ -6,11 +6,12 @@ Write as you go: notes from each phase are much easier to turn into a report tha
 each phase asks you to note down.
 -->
 
-| Member | Part                   |
-| ------ | ---------------------- |
-| _name_ | _scoring, game or app_ |
-| _name_ |                        |
-| _name_ |                        |
+| Member    | Part         |
+| --------- | ------------ |
+| _Anton_   | _app.py_     |
+| _Da Jing_ | _scoring.py_ |
+| _Karin_   | _game.py_    |
+| _Johanna_ | _game.py_    |
 
 ## What we found
 
@@ -52,6 +53,18 @@ Phases 2–4, in short: the characterisation tests, how you split the code into 
 between them are (the names of the functions and the data they pass), and what each of you did with your part.
 Refer to commits where it helps. Say which bugs you fixed, and how the test came first.
 -->
+
+### Characterisation Tests
+
+The characterisation tests were split up into multiple test-files; rolling and holding, each scoring category, the messages when a move is refused, the bonus and when the whole game ends and an end screen displays. Each group member wrote test accordingly to each task, while one group member wrote two of the tasks (bonus and endscreen).
+
+### Split the code in three parts
+
+According to the playbook.md, we split the code in app.py into three parts; app, scoring and game. The app.py has only the user interface business logic. The game.py has only the actual game's logic and state whereas the scoring.py will only contain the arithmetical operations. We did it as a group.
+
+The action_score() function in app.py had too many responsibilities, leading us to seperate the logic first and then divide the logic into smaller pieces in game.py. This way it is easier to maintain what each function actually do.
+
+### Improve your part
 
 ## The numbers before and after
 
