@@ -171,7 +171,7 @@ class YatzyApp(App):
             # bonus if 63 or more
             if self.game.check_bonus(u):
                 self.game.get_bonus(tot)
-            self.push_screen(EndScreen(tot, u, u > 63))
+            self.push_screen(EndScreen(tot, u, u >= 63))
 
     def on_data_table_row_selected(self, event):
         self.action_score()

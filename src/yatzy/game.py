@@ -93,7 +93,7 @@ class Game:
         return tot
 
     def check_bonus(self, u):
-        return u > 63
+        return u >= 63
 
     def get_bonus(self, tot):
         return tot + 50
