@@ -66,6 +66,13 @@ The action_score() function in app.py had too many responsibilities, leading us 
 
 ### Improve your part
 
+The parts are seperated into three:
+
+- app.py - Anton
+- scoring.py - Da Jing
+- game.py - Johanna
+- game.py - Karin
+
 ## The numbers before and after
 
 <!--
