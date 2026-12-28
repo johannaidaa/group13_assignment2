@@ -177,25 +177,25 @@ class YatzyApp(App):
         self.action_score()
 
     def show(self):  # noqa: C901, belongs to app.py.
-        for i in range(5):
-            widget = self.query_one("#die" + str(i), Static)
+        for die_index in range(5):
+            widget = self.query_one("#die" + str(die_index), Static)
             txt = Text()
-            if self.game.h[i]:
+            if self.game.h[die_index]:
                 st = "bold yellow"
-            elif self.game.d[i] == 0:
+            elif self.game.d[die_index] == 0:
                 st = "grey50"
             else:
                 st = "bold white"
             txt.append("╭─────────╮\n", style=st)
-            for line in faces[self.game.d[i]]:
+            for line in faces[self.game.d[die_index]]:
                 txt.append("│" + line + "│\n", style=st)
             txt.append("╰─────────╯\n", style=st)
-            if self.game.h[i]:
+            if self.game.h[die_index]:
                 txt.append("   HELD    ", style="bold black on yellow")
             else:
-                txt.append("     " + str(i + 1) + "     ", style="grey50")
+                txt.append("     " + str(die_index + 1) + "     ", style="grey50")
             widget.update(txt)
-            widget.set_class(self.game.h[i], "held")
+            widget.set_class(self.game.h[die_index], "held")
         tabular = self.query_one(DataTable)
         uppersection = 0
         total = 0
