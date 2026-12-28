@@ -165,13 +165,13 @@ class YatzyApp(App):
 
         # checking bonus if turn is over 15 and if it passes the bonus requirements.
         if self.game.check_end():
-            u = self.game.calculate_uppersection(categories)
+            uppersection = self.game.calculate_uppersection(categories)
             tot = self.game.calculate_total()
 
             # bonus if 63 or more
-            if self.game.check_bonus(u):
+            if self.game.check_bonus(uppersection):
                 self.game.get_bonus(tot)
-            self.push_screen(EndScreen(tot, u, u >= 63))
+            self.push_screen(EndScreen(tot, uppersection, uppersection >= 63))
 
     def on_data_table_row_selected(self, event):
         self.action_score()
@@ -197,7 +197,7 @@ class YatzyApp(App):
             w.update(txt)
             w.set_class(self.game.h[i], "held")
         tabular = self.query_one(DataTable)
-        u = 0
+        uppersection = 0
         tot = 0
         for category in categories:
             if category in self.game.sc:
@@ -205,7 +205,7 @@ class YatzyApp(App):
                 tabular.update_cell(category, "possible", "")
                 tot = tot + self.game.sc[category]
                 if category in categories[:6]:
-                    u = u + self.game.sc[category]
+                    uppersection = uppersection + self.game.sc[category]
             else:
                 tabular.update_cell(category, "score", "")
                 if self.game.r < 3:
@@ -213,9 +213,9 @@ class YatzyApp(App):
                     tabular.update_cell(category, "possible", Text(str(p), style="green" if p > 0 else "grey50"))
                 else:
                     tabular.update_cell(category, "possible", "")
-        tabular.update_cell("Sum", "score", Text(str(u), style="bold"))
-        tabular.update_cell("Sum", "possible", Text(str(u) + "/63", style="grey50"))
-        if u > 63:
+        tabular.update_cell("Sum", "score", Text(str(uppersection), style="bold"))
+        tabular.update_cell("Sum", "possible", Text(str(uppersection) + "/63", style="grey50"))
+        if uppersection > 63:
             tabular.update_cell("Bonus", "score", Text("50", style="bold green"))
             tot = tot + 50
         else:
@@ -235,7 +235,7 @@ class YatzyApp(App):
         self.query_one("#status", Static).update(self.game.msg)
 
     def old_bonus(self):
-        u = 0
+        uppersection = 0
         for category in categories[:6]:
-            u = u + self.sc.get(category, 0)
-        return u >= 63 and 50 or 0
+            uppersection = uppersection + self.sc.get(category, 0)
+        return uppersection >= 63 and 50 or 0
