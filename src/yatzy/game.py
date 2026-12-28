@@ -1,9 +1,12 @@
 import random
+
 from yatzy.scoring import calc
 
+
 class Game:
-    def __init__(self):
+    def __init__(self, rng=random):
         super().__init__()
+        self.rng = rng
         self.d = [0, 0, 0, 0, 0]
         self.h = [False, False, False, False, False]
         self.r = 3
@@ -28,7 +31,7 @@ class Game:
             return
         for i in range(5):
             if not self.h[i]:
-                self.d[i] = random.randint(1, 6)
+                self.d[i] = self.rng.randint(1, 6)
         self.r = self.r - 1
         if self.r == 0:
             self.msg = "Choose a category and press enter."
