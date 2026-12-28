@@ -141,9 +141,9 @@ class YatzyApp(App):
         self.game.action_roll()
         self.show()
 
-    def action_hold(self, i):
+    def action_hold(self, number_key):
         # you can only hold after the first roll
-        self.game.action_hold(i)
+        self.game.action_hold(number_key)
         self.show()
 
     def action_score(self):  # noqa: C901
