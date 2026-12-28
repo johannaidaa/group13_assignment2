@@ -10,7 +10,7 @@ from yatzy.scoring import calc
 from yatzy.game import Game
 
 # the categories
-cats = [
+categories = [
     "Ones",
     "Twos",
     "Threes",
@@ -118,11 +118,11 @@ class YatzyApp(App):
         t.add_column("Category", key="cat", width=15)
         t.add_column("Score", key="score", width=5)
         t.add_column("Possible", key="possible", width=8)
-        for c in cats[:6]:
+        for c in categories[:6]:
             t.add_row(c, "", "", key=c)
         t.add_row(Text("Sum", style="bold"), "", "", key="Sum")
         t.add_row(Text("Bonus", style="bold"), "", "", key="Bonus")
-        for c in cats[6:]:
+        for c in categories[6:]:
             t.add_row(c, "", "", key=c)
         t.add_row(Text("Total", style="bold"), "", "", key="Total")
         t.focus()
@@ -150,7 +150,7 @@ class YatzyApp(App):
         t = self.query_one(DataTable)
         row = t.cursor_row
         # the rows Sum and Bonus are between the sections
-        result = self.game.check_category(row, cats)
+        result = self.game.check_category(row, categories)
         self.show()
 
         if result is None:
@@ -165,7 +165,7 @@ class YatzyApp(App):
 
         # checking bonus if turn is over 15 and if it passes the bonus requirements.
         if self.game.check_end():
-            u = self.game.calculate_uppersection(cats)
+            u = self.game.calculate_uppersection(categories)
             tot = self.game.calculate_total()
 
             # bonus if 63 or more
@@ -199,12 +199,12 @@ class YatzyApp(App):
         t = self.query_one(DataTable)
         u = 0
         tot = 0
-        for c in cats:
+        for c in categories:
             if c in self.game.sc:
                 t.update_cell(c, "score", Text(str(self.game.sc[c]), style="bold"))
                 t.update_cell(c, "possible", "")
                 tot = tot + self.game.sc[c]
-                if c in cats[:6]:
+                if c in categories[:6]:
                     u = u + self.game.sc[c]
             else:
                 t.update_cell(c, "score", "")
@@ -236,6 +236,6 @@ class YatzyApp(App):
 
     def old_bonus(self):
         u = 0
-        for c in cats[:6]:
+        for c in categories[:6]:
             u = u + self.sc.get(c, 0)
         return u >= 63 and 50 or 0
