@@ -65,11 +65,11 @@ class EndScreen(ModalScreen):
             verdict = "Not bad. The dice were against you."
         else:
             verdict = "Better luck next time."
-        b = "Bonus: yes, 50 points" if self.bonus else "Bonus: no"
+        bonus = "Bonus: yes, 50 points" if self.bonus else "Bonus: no"
         with Vertical(id="dialog"):
             yield Static("GAME OVER", id="title")
             yield Static(str(self.total), id="final")
-            yield Static("Upper section: " + str(self.upper) + "   " + b, id="details")
+            yield Static("Upper section: " + str(self.upper) + "   " + bonus, id="details")
             yield Static(verdict, id="verdict")
             yield Static("[b]n[/b] new game    [b]q[/b] quit", id="keys")
 
