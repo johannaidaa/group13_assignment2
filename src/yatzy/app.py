@@ -166,12 +166,12 @@ class YatzyApp(App):
         # checking bonus if turn is over 15 and if it passes the bonus requirements.
         if self.game.check_end():
             uppersection = self.game.calculate_uppersection(categories)
-            tot = self.game.calculate_total()
+            total = self.game.calculate_total()
 
             # bonus if 63 or more
             if self.game.check_bonus(uppersection):
-                self.game.get_bonus(tot)
-            self.push_screen(EndScreen(tot, uppersection, uppersection >= 63))
+                self.game.get_bonus(total)
+            self.push_screen(EndScreen(total, uppersection, uppersection >= 63))
 
     def on_data_table_row_selected(self, event):
         self.action_score()
@@ -198,12 +198,12 @@ class YatzyApp(App):
             w.set_class(self.game.h[i], "held")
         tabular = self.query_one(DataTable)
         uppersection = 0
-        tot = 0
+        total = 0
         for category in categories:
             if category in self.game.sc:
                 tabular.update_cell(category, "score", Text(str(self.game.sc[category]), style="bold"))
                 tabular.update_cell(category, "possible", "")
-                tot = tot + self.game.sc[category]
+                total = total + self.game.sc[category]
                 if category in categories[:6]:
                     uppersection = uppersection + self.game.sc[category]
             else:
@@ -217,10 +217,10 @@ class YatzyApp(App):
         tabular.update_cell("Sum", "possible", Text(str(uppersection) + "/63", style="grey50"))
         if uppersection > 63:
             tabular.update_cell("Bonus", "score", Text("50", style="bold green"))
-            tot = tot + 50
+            total = total + 50
         else:
             tabular.update_cell("Bonus", "score", "")
-        tabular.update_cell("Total", "score", Text(str(tot), style="bold yellow"))
+        tabular.update_cell("Total", "score", Text(str(total), style="bold yellow"))
         if self.game.turn > 15:
             info = "Game over"
         else:
