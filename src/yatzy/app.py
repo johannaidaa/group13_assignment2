@@ -113,19 +113,19 @@ class YatzyApp(App):
         yield Footer()
 
     def on_mount(self): # app.py
-        t = self.query_one(DataTable)
-        t.border_title = "Scorecard"
-        t.add_column("Category", key="cat", width=15)
-        t.add_column("Score", key="score", width=5)
-        t.add_column("Possible", key="possible", width=8)
+        tabular = self.query_one(DataTable)
+        tabular.border_title = "Scorecard"
+        tabular.add_column("Category", key="cat", width=15)
+        tabular.add_column("Score", key="score", width=5)
+        tabular.add_column("Possible", key="possible", width=8)
         for category in categories[:6]:
-            t.add_row(category, "", "", key=category)
-        t.add_row(Text("Sum", style="bold"), "", "", key="Sum")
-        t.add_row(Text("Bonus", style="bold"), "", "", key="Bonus")
+            tabular.add_row(category, "", "", key=category)
+        tabular.add_row(Text("Sum", style="bold"), "", "", key="Sum")
+        tabular.add_row(Text("Bonus", style="bold"), "", "", key="Bonus")
         for category in categories[6:]:
-            t.add_row(category, "", "", key=category)
-        t.add_row(Text("Total", style="bold"), "", "", key="Total")
-        t.focus()
+            tabular.add_row(category, "", "", key=category)
+        tabular.add_row(Text("Total", style="bold"), "", "", key="Total")
+        tabular.focus()
         self.game.msg = "Press space to roll the dice."
         self.show()
 
@@ -147,8 +147,8 @@ class YatzyApp(App):
         self.show()
 
     def action_score(self):  # noqa: C901
-        t = self.query_one(DataTable)
-        row = t.cursor_row
+        tabular = self.query_one(DataTable)
+        row = tabular.cursor_row
         # the rows Sum and Bonus are between the sections
         result = self.game.check_category(row, categories)
         self.show()
@@ -196,31 +196,31 @@ class YatzyApp(App):
                 txt.append("     " + str(i + 1) + "     ", style="grey50")
             w.update(txt)
             w.set_class(self.game.h[i], "held")
-        t = self.query_one(DataTable)
+        tabular = self.query_one(DataTable)
         u = 0
         tot = 0
         for category in categories:
             if category in self.game.sc:
-                t.update_cell(category, "score", Text(str(self.game.sc[category]), style="bold"))
-                t.update_cell(category, "possible", "")
+                tabular.update_cell(category, "score", Text(str(self.game.sc[category]), style="bold"))
+                tabular.update_cell(category, "possible", "")
                 tot = tot + self.game.sc[category]
                 if category in categories[:6]:
                     u = u + self.game.sc[category]
             else:
-                t.update_cell(category, "score", "")
+                tabular.update_cell(category, "score", "")
                 if self.game.r < 3:
                     p = calc(category, self.game.d)
-                    t.update_cell(category, "possible", Text(str(p), style="green" if p > 0 else "grey50"))
+                    tabular.update_cell(category, "possible", Text(str(p), style="green" if p > 0 else "grey50"))
                 else:
-                    t.update_cell(category, "possible", "")
-        t.update_cell("Sum", "score", Text(str(u), style="bold"))
-        t.update_cell("Sum", "possible", Text(str(u) + "/63", style="grey50"))
+                    tabular.update_cell(category, "possible", "")
+        tabular.update_cell("Sum", "score", Text(str(u), style="bold"))
+        tabular.update_cell("Sum", "possible", Text(str(u) + "/63", style="grey50"))
         if u > 63:
-            t.update_cell("Bonus", "score", Text("50", style="bold green"))
+            tabular.update_cell("Bonus", "score", Text("50", style="bold green"))
             tot = tot + 50
         else:
-            t.update_cell("Bonus", "score", "")
-        t.update_cell("Total", "score", Text(str(tot), style="bold yellow"))
+            tabular.update_cell("Bonus", "score", "")
+        tabular.update_cell("Total", "score", Text(str(tot), style="bold yellow"))
         if self.game.turn > 15:
             info = "Game over"
         else:
