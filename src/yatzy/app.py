@@ -118,12 +118,12 @@ class YatzyApp(App):
         t.add_column("Category", key="cat", width=15)
         t.add_column("Score", key="score", width=5)
         t.add_column("Possible", key="possible", width=8)
-        for c in categories[:6]:
-            t.add_row(c, "", "", key=c)
+        for category in categories[:6]:
+            t.add_row(category, "", "", key=category)
         t.add_row(Text("Sum", style="bold"), "", "", key="Sum")
         t.add_row(Text("Bonus", style="bold"), "", "", key="Bonus")
-        for c in categories[6:]:
-            t.add_row(c, "", "", key=c)
+        for category in categories[6:]:
+            t.add_row(category, "", "", key=category)
         t.add_row(Text("Total", style="bold"), "", "", key="Total")
         t.focus()
         self.game.msg = "Press space to roll the dice."
@@ -199,20 +199,20 @@ class YatzyApp(App):
         t = self.query_one(DataTable)
         u = 0
         tot = 0
-        for c in categories:
-            if c in self.game.sc:
-                t.update_cell(c, "score", Text(str(self.game.sc[c]), style="bold"))
-                t.update_cell(c, "possible", "")
-                tot = tot + self.game.sc[c]
-                if c in categories[:6]:
-                    u = u + self.game.sc[c]
+        for category in categories:
+            if category in self.game.sc:
+                t.update_cell(category, "score", Text(str(self.game.sc[category]), style="bold"))
+                t.update_cell(category, "possible", "")
+                tot = tot + self.game.sc[category]
+                if category in categories[:6]:
+                    u = u + self.game.sc[category]
             else:
-                t.update_cell(c, "score", "")
+                t.update_cell(category, "score", "")
                 if self.game.r < 3:
-                    p = calc(c, self.game.d)
-                    t.update_cell(c, "possible", Text(str(p), style="green" if p > 0 else "grey50"))
+                    p = calc(category, self.game.d)
+                    t.update_cell(category, "possible", Text(str(p), style="green" if p > 0 else "grey50"))
                 else:
-                    t.update_cell(c, "possible", "")
+                    t.update_cell(category, "possible", "")
         t.update_cell("Sum", "score", Text(str(u), style="bold"))
         t.update_cell("Sum", "possible", Text(str(u) + "/63", style="grey50"))
         if u > 63:
@@ -236,6 +236,6 @@ class YatzyApp(App):
 
     def old_bonus(self):
         u = 0
-        for c in categories[:6]:
-            u = u + self.sc.get(c, 0)
+        for category in categories[:6]:
+            u = u + self.sc.get(category, 0)
         return u >= 63 and 50 or 0
