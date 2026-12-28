@@ -181,15 +181,15 @@ class YatzyApp(App):
             widget = self.query_one("#die" + str(die_index), Static)
             txt = Text()
             if self.game.h[die_index]:
-                st = "bold yellow"
+                style = "bold yellow"
             elif self.game.d[die_index] == 0:
-                st = "grey50"
+                style = "grey50"
             else:
-                st = "bold white"
-            txt.append("╭─────────╮\n", style=st)
+                style = "bold white"
+            txt.append("╭─────────╮\n", style=style)
             for line in faces[self.game.d[die_index]]:
-                txt.append("│" + line + "│\n", style=st)
-            txt.append("╰─────────╯\n", style=st)
+                txt.append("│" + line + "│\n", style=style)
+            txt.append("╰─────────╯\n", style=style)
             if self.game.h[die_index]:
                 txt.append("   HELD    ", style="bold black on yellow")
             else:
