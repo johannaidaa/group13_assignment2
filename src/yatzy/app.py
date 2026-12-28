@@ -178,7 +178,7 @@ class YatzyApp(App):
 
     def show(self):  # noqa: C901, belongs to app.py.
         for i in range(5):
-            w = self.query_one("#die" + str(i), Static)
+            widget = self.query_one("#die" + str(i), Static)
             txt = Text()
             if self.game.h[i]:
                 st = "bold yellow"
@@ -194,8 +194,8 @@ class YatzyApp(App):
                 txt.append("   HELD    ", style="bold black on yellow")
             else:
                 txt.append("     " + str(i + 1) + "     ", style="grey50")
-            w.update(txt)
-            w.set_class(self.game.h[i], "held")
+            widget.update(txt)
+            widget.set_class(self.game.h[i], "held")
         tabular = self.query_one(DataTable)
         uppersection = 0
         total = 0
