@@ -56,21 +56,21 @@ class EndScreen(ModalScreen):
 
     def compose(self) -> ComposeResult:
         if self.total >= 300:
-            v = "Outstanding! A score for the wall."
+            verdict = "Outstanding! A score for the wall."
         elif self.total >= 250:
-            v = "Very good! The dice liked you."
+            verdict = "Very good! The dice liked you."
         elif self.total >= 200:
-            v = "Good game."
+            verdict = "Good game."
         elif self.total >= 150:
-            v = "Not bad. The dice were against you."
+            verdict = "Not bad. The dice were against you."
         else:
-            v = "Better luck next time."
+            verdict = "Better luck next time."
         b = "Bonus: yes, 50 points" if self.bonus else "Bonus: no"
         with Vertical(id="dialog"):
             yield Static("GAME OVER", id="title")
             yield Static(str(self.total), id="final")
             yield Static("Upper section: " + str(self.upper) + "   " + b, id="details")
-            yield Static(v, id="verdict")
+            yield Static(verdict, id="verdict")
             yield Static("[b]n[/b] new game    [b]q[/b] quit", id="keys")
 
     def action_new(self):
