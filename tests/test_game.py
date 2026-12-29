@@ -1,7 +1,5 @@
 import random
 
-import pytest
-
 from yatzy.game import Game
 
 
@@ -22,7 +20,6 @@ def test_roll_uses_injected_random_source(monkeypatch):
     assert game.d == [1, 2, 3, 4, 5]
 
 
-@pytest.mark.xfail(strict=True, reason="Scorecard is not implemented yet")
 def test_game_can_start_with_prepared_scorecard():
     scorecard = {
     "Ones": 3,

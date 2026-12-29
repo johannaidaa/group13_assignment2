@@ -4,13 +4,13 @@ from yatzy.scoring import calc
 
 
 class Game:
-    def __init__(self, rng=random):
+    def __init__(self, rng=random, scorecard=None):
         super().__init__()
         self.rng = rng
         self.d = [0, 0, 0, 0, 0]
         self.h = [False, False, False, False, False]
         self.r = 3
-        self.sc = {}
+        self.sc = scorecard or {}
         self.turn = 1
         self.msg = ""
 
