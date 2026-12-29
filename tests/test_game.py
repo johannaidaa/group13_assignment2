@@ -20,23 +20,79 @@ def test_roll_uses_injected_random_source(monkeypatch):
     assert game.d == [1, 2, 3, 4, 5]
 
 
+def test_held_die_keeps_its_value_when_rerolling(monkeypatch):
+    values = iter([1, 2, 3, 4, 5, 6, 5, 4, 3])
+    rng = random.Random()
+    monkeypatch.setattr(rng, "randint", lambda low, high: next(values))
+    game = Game(rng=rng)
+
+    game.action_roll()
+    game.action_hold(0)
+    game.action_roll()
+
+    assert game.d == [1, 6, 5, 4, 3]
+
+
+
+def test_cannot_roll_more_than_three_times_in_a_turn(monkeypatch):
+    values = iter(
+        [
+            1,
+            1,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2,
+            2,
+            2,
+            3,
+            3,
+            3,
+            3,
+            3,
+            4,
+            4,
+            4,
+            4,
+            4,
+        ]
+    )
+    rng = random.Random()
+    monkeypatch.setattr(rng, "randint", lambda low, high: next(values))
+    game = Game(rng=rng)
+
+    game.action_roll()
+    game.action_roll()
+    game.action_roll()
+
+    assert game.r == 0
+    dice_after_three_rolls = game.d.copy()
+
+    game.action_roll()
+
+    assert game.r == 0
+    assert game.d == dice_after_three_rolls
+
+
 def test_game_can_start_with_prepared_scorecard():
     scorecard = {
-    "Ones": 3,
-    "Twos": 8,
-    "Threes": None,
-    "Fours": None,
-    "Fives": None,
-    "Sixes": None,
-    "One pair": None,
-    "Two pairs": None,
-    "Three of a kind": None,
-    "Four of a kind": None,
-    "Small straight": None,
-    "Large straight": None,
-    "Full house": None,
-    "Chance": None,
-    "Yatzy": None,
+        "Ones": 3,
+        "Twos": 8,
+        "Threes": None,
+        "Fours": None,
+        "Fives": None,
+        "Sixes": None,
+        "One pair": None,
+        "Two pairs": None,
+        "Three of a kind": None,
+        "Four of a kind": None,
+        "Small straight": None,
+        "Large straight": None,
+        "Full house": None,
+        "Chance": None,
+        "Yatzy": None,
     }
 
     game = Game(scorecard=scorecard)
@@ -60,7 +116,7 @@ def test_can_pick_unused_category():
         "Full house": None,
         "Chance": None,
         "Yatzy": None,
-        }
+    }
 
     cats = ["Ones", "Twos", "Threes", "Fours", "Fives", "Sixes"]
     game = Game(scorecard=scorecard)
@@ -93,7 +149,7 @@ def test_cannot_pick_used_category():
         "Full house": None,
         "Chance": None,
         "Yatzy": None,
-        }
+    }
 
     cats = ["Ones", "Twos", "Threes", "Fours", "Fives", "Sixes"]
     game = Game(scorecard=scorecard)
@@ -118,7 +174,7 @@ def test_cannot_pick_category_before_rolling():
         "Full house": None,
         "Chance": None,
         "Yatzy": None,
-        }
+    }
 
     cats = ["Ones", "Twos", "Threes", "Fours", "Fives", "Sixes"]
     game = Game(scorecard=scorecard)
