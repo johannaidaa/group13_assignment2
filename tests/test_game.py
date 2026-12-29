@@ -101,6 +101,23 @@ def test_a_die_cannot_be_held_after_last_roll():
     assert game.msg == "No rolls left: choose a category."
 
 
+def test_new_turn_resets_round_state_and_keeps_scorecard():
+    scorecard = {"Ones": 3}
+    game = Game(scorecard=scorecard)
+    game.d = [1, 2, 3, 4, 5]
+    game.h = [True, False, False, False, False]
+    game.r = 1
+    game.turn = 4
+
+    game.new_turn()
+
+    assert game.d == [0, 0, 0, 0, 0]
+    assert game.h == [False, False, False, False, False]
+    assert game.r == 3
+    assert game.turn == 5
+    assert game.sc == scorecard
+
+
 def test_game_can_start_with_prepared_scorecard():
     scorecard = {
         "Ones": 3,
