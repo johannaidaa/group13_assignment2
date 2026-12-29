@@ -50,7 +50,6 @@ class Game:
             self.msg = ""
 
     def check_category(self, row, cats):
-        c = cats[0]
         if row < 6:
             c = cats[row]
         elif row == 6 or row == 7 or row == 17:
