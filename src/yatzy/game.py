@@ -29,9 +29,9 @@ class Game:
             return
         if self.turn > 15:
             return
-        for i in range(5):
-            if not self.h[i]:
-                self.d[i] = self.rng.randint(1, 6)
+        for die_index in range(5):
+            if not self.h[die_index]:
+                self.d[die_index] = self.rng.randint(1, 6)
         self.r = self.r - 1
         if self.r == 0:
             self.msg = "Choose a category and press enter."
@@ -51,27 +51,27 @@ class Game:
 
     def check_category(self, row, cats):
         if row < 6:
-            c = cats[row]
+            category = cats[row]
         elif row == 6 or row == 7 or row == 17:
             self.msg = "Choose a category, not a sum."
             return
         else:
-            c = cats[row - 2]
+            category = cats[row - 2]
         if self.r == 3:
             self.msg = "Roll the dice first."
             return
-        if c in self.sc and self.sc[c] is not None:
-            self.msg = c + " is already used. Choose another category."
+        if category in self.sc and self.sc[category] is not None:
+            self.msg = category + " is already used. Choose another category."
             return
-        return c
+        return category
 
     def calculate_category(self, c):
-        p = calc(c, self.d)
-        self.sc[c] = p
-        if p == 0:
+        points = calc(c, self.d)
+        self.sc[c] = points
+        if points == 0:
             self.msg = c + ": 0 points. A sacrifice."
         else:
-            self.msg = c + ": " + str(p) + " points."
+            self.msg = c + ": " + str(points) + " points."
 
     def new_turn(self):
         self.turn = self.turn + 1
@@ -83,16 +83,16 @@ class Game:
         return self.turn > 15
 
     def calculate_uppersection(self, cats):
-        u = 0 # u = uppersection.
-        for x in cats[:6]:
-            u = u + self.sc[x]
-        return u
+        upper_total = 0
+        for category in cats[:6]:
+            upper_total = upper_total + self.sc[category]
+        return upper_total
 
     def calculate_total(self):
-        tot = 0
-        for x in self.sc:
-            tot = tot + self.sc[x]
-        return tot
+        total = 0
+        for category in self.sc:
+            total = total + self.sc[category]
+        return total
 
     def check_bonus(self, u):
         return u >= 63
