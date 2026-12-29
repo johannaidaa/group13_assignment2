@@ -1,7 +1,5 @@
 import random
 
-import pytest
-
 from yatzy.game import Game
 
 
@@ -44,7 +42,7 @@ def test_game_can_start_with_prepared_scorecard():
     game = Game(scorecard=scorecard)
     assert game.sc == scorecard
 
-@pytest.mark.xfail(strict=True, reason="Failing because of a bug in the game")
+
 def test_can_pick_unused_category():
     scorecard = {
         "Ones": 3,

@@ -61,7 +61,7 @@ class Game:
         if self.r == 3:
             self.msg = "Roll the dice first."
             return
-        if c in self.sc:
+        if c in self.sc and self.sc[c] is not None:
             self.msg = c + " is already used. Choose another category."
             return
         return c
