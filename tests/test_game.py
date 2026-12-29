@@ -118,6 +118,25 @@ def test_new_turn_resets_round_state_and_keeps_scorecard():
     assert game.sc == scorecard
 
 
+def test_new_game_resets_game_state():
+    scorecard = {"Ones": 3}
+    game = Game(scorecard=scorecard)
+    game.d = [1, 2, 3, 4, 5]
+    game.h = [True, False, False, False, False]
+    game.r = 1
+    game.turn = 4
+    game.msg = "Old message"
+
+    game.new_game()
+
+    assert game.d == [0, 0, 0, 0, 0]
+    assert game.h == [False, False, False, False, False]
+    assert game.r == 3
+    assert game.turn == 1
+    assert game.sc == {}
+    assert game.msg == "A new game. Press space to roll the dice."
+
+
 def test_game_can_start_with_prepared_scorecard():
     scorecard = {
         "Ones": 3,
