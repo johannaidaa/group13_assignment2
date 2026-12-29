@@ -33,6 +33,49 @@ def test_held_die_keeps_its_value_when_rerolling(monkeypatch):
     assert game.d == [1, 6, 5, 4, 3]
 
 
+
+def test_cannot_roll_more_than_three_times_in_a_turn(monkeypatch):
+    values = iter(
+        [
+            1,
+            1,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2,
+            2,
+            2,
+            3,
+            3,
+            3,
+            3,
+            3,
+            4,
+            4,
+            4,
+            4,
+            4,
+        ]
+    )
+    rng = random.Random()
+    monkeypatch.setattr(rng, "randint", lambda low, high: next(values))
+    game = Game(rng=rng)
+
+    game.action_roll()
+    game.action_roll()
+    game.action_roll()
+
+    assert game.r == 0
+    dice_after_three_rolls = game.d.copy()
+
+    game.action_roll()
+
+    assert game.r == 0
+    assert game.d == dice_after_three_rolls
+
+
 def test_game_can_start_with_prepared_scorecard():
     scorecard = {
         "Ones": 3,
