@@ -86,6 +86,13 @@ def test_a_die_can_be_held_and_released():
     assert game.h == [False, False, False, False, False]
 
 
+def test_a_die_cannot_be_held_before_first_roll():
+    game = Game()
+    game.action_hold(0)
+    assert game.h == [False, False, False, False, False]
+    assert game.msg == "Roll the dice first."
+
+
 def test_game_can_start_with_prepared_scorecard():
     scorecard = {
         "Ones": 3,
