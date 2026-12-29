@@ -66,3 +66,11 @@ def test_can_pick_unused_category():
     game = Game(scorecard=scorecard)
     game.r = 2
     assert game.check_category(1, cats) == "Twos"
+
+
+def test_can_pick_category_from_empty_scorecard():
+    game = Game()
+    game.r = 2
+    cats = ["Ones", "Twos", "Threes", "Fours", "Fives", "Sixes"]
+
+    assert game.check_category(0, cats) == "Ones"
