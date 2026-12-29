@@ -93,6 +93,14 @@ def test_a_die_cannot_be_held_before_first_roll():
     assert game.msg == "Roll the dice first."
 
 
+def test_a_die_cannot_be_held_after_last_roll():
+    game = Game()
+    game.r = 0
+    game.action_hold(0)
+    assert game.h == [False, False, False, False, False]
+    assert game.msg == "No rolls left: choose a category."
+
+
 def test_game_can_start_with_prepared_scorecard():
     scorecard = {
         "Ones": 3,
