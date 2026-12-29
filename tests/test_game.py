@@ -33,7 +33,6 @@ def test_held_die_keeps_its_value_when_rerolling(monkeypatch):
     assert game.d == [1, 6, 5, 4, 3]
 
 
-
 def test_cannot_roll_more_than_three_times_in_a_turn(monkeypatch):
     values = iter(
         [
@@ -74,6 +73,17 @@ def test_cannot_roll_more_than_three_times_in_a_turn(monkeypatch):
 
     assert game.r == 0
     assert game.d == dice_after_three_rolls
+
+
+def test_a_die_can_be_held_and_released():
+    game = Game()
+    game.action_roll()
+
+    game.action_hold(0)
+    assert game.h == [True, False, False, False, False]
+
+    game.action_hold(0)
+    assert game.h == [False, False, False, False, False]
 
 
 def test_game_can_start_with_prepared_scorecard():
