@@ -18,3 +18,109 @@ def test_roll_uses_injected_random_source(monkeypatch):
     game = Game(rng=rng)
     game.action_roll()
     assert game.d == [1, 2, 3, 4, 5]
+
+
+def test_game_can_start_with_prepared_scorecard():
+    scorecard = {
+    "Ones": 3,
+    "Twos": 8,
+    "Threes": None,
+    "Fours": None,
+    "Fives": None,
+    "Sixes": None,
+    "One pair": None,
+    "Two pairs": None,
+    "Three of a kind": None,
+    "Four of a kind": None,
+    "Small straight": None,
+    "Large straight": None,
+    "Full house": None,
+    "Chance": None,
+    "Yatzy": None,
+    }
+
+    game = Game(scorecard=scorecard)
+    assert game.sc == scorecard
+
+
+def test_can_pick_unused_category():
+    scorecard = {
+        "Ones": 3,
+        "Twos": None,
+        "Threes": None,
+        "Fours": None,
+        "Fives": None,
+        "Sixes": None,
+        "One pair": None,
+        "Two pairs": None,
+        "Three of a kind": None,
+        "Four of a kind": None,
+        "Small straight": None,
+        "Large straight": None,
+        "Full house": None,
+        "Chance": None,
+        "Yatzy": None,
+        }
+
+    cats = ["Ones", "Twos", "Threes", "Fours", "Fives", "Sixes"]
+    game = Game(scorecard=scorecard)
+    game.r = 2
+    assert game.check_category(1, cats) == "Twos"
+
+
+def test_can_pick_category_from_empty_scorecard():
+    game = Game()
+    game.r = 2
+    cats = ["Ones", "Twos", "Threes", "Fours", "Fives", "Sixes"]
+
+    assert game.check_category(0, cats) == "Ones"
+
+
+def test_cannot_pick_used_category():
+    scorecard = {
+        "Ones": 3,
+        "Twos": 4,
+        "Threes": None,
+        "Fours": None,
+        "Fives": None,
+        "Sixes": None,
+        "One pair": None,
+        "Two pairs": None,
+        "Three of a kind": None,
+        "Four of a kind": None,
+        "Small straight": None,
+        "Large straight": None,
+        "Full house": None,
+        "Chance": None,
+        "Yatzy": None,
+        }
+
+    cats = ["Ones", "Twos", "Threes", "Fours", "Fives", "Sixes"]
+    game = Game(scorecard=scorecard)
+    game.r = 2
+    assert game.check_category(1, cats) is None
+
+
+def test_cannot_pick_category_before_rolling():
+    scorecard = {
+        "Ones": 3,
+        "Twos": 4,
+        "Threes": None,
+        "Fours": None,
+        "Fives": None,
+        "Sixes": None,
+        "One pair": None,
+        "Two pairs": None,
+        "Three of a kind": None,
+        "Four of a kind": None,
+        "Small straight": None,
+        "Large straight": None,
+        "Full house": None,
+        "Chance": None,
+        "Yatzy": None,
+        }
+
+    cats = ["Ones", "Twos", "Threes", "Fours", "Fives", "Sixes"]
+    game = Game(scorecard=scorecard)
+    game.r = 3
+    assert game.check_category(1, cats) is None

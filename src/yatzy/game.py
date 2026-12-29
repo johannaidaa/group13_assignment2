@@ -4,13 +4,13 @@ from yatzy.scoring import calc
 
 
 class Game:
-    def __init__(self, rng=random):
+    def __init__(self, rng=random, scorecard=None):
         super().__init__()
         self.rng = rng
         self.d = [0, 0, 0, 0, 0]
         self.h = [False, False, False, False, False]
         self.r = 3
-        self.sc = {}
+        self.sc = scorecard or {}
         self.turn = 1
         self.msg = ""
 
@@ -50,7 +50,6 @@ class Game:
             self.msg = ""
 
     def check_category(self, row, cats):
-        c = cats[0]
         if row < 6:
             c = cats[row]
         elif row == 6 or row == 7 or row == 17:
@@ -61,7 +60,7 @@ class Game:
         if self.r == 3:
             self.msg = "Roll the dice first."
             return
-        if c in self.sc:
+        if c in self.sc and self.sc[c] is not None:
             self.msg = c + " is already used. Choose another category."
             return
         return c
