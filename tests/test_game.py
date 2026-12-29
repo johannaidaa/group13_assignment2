@@ -99,3 +99,28 @@ def test_cannot_pick_used_category():
     game = Game(scorecard=scorecard)
     game.r = 2
     assert game.check_category(1, cats) is None
+
+
+def test_cannot_pick_category_before_rolling():
+    scorecard = {
+        "Ones": 3,
+        "Twos": 4,
+        "Threes": None,
+        "Fours": None,
+        "Fives": None,
+        "Sixes": None,
+        "One pair": None,
+        "Two pairs": None,
+        "Three of a kind": None,
+        "Four of a kind": None,
+        "Small straight": None,
+        "Large straight": None,
+        "Full house": None,
+        "Chance": None,
+        "Yatzy": None,
+        }
+
+    cats = ["Ones", "Twos", "Threes", "Fours", "Fives", "Sixes"]
+    game = Game(scorecard=scorecard)
+    game.r = 3
+    assert game.check_category(1, cats) is None
