@@ -256,3 +256,10 @@ def test_calculate_category_records_zero_points():
     game.calculate_category("Ones")
     assert game.sc["Ones"] == 0
     assert game.msg == "Ones: 0 points. A sacrifice."
+
+
+def test_calculate_category_gives_correct_message():
+    game = Game()
+    game.d = [1, 1, 4, 3, 5]
+    game.calculate_category("Ones")
+    assert game.msg == "Ones: 2 points."
