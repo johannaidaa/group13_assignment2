@@ -241,3 +241,90 @@ def test_cannot_pick_category_before_rolling():
     game = Game(scorecard=scorecard)
     game.r = 3
     assert game.check_category(1, cats) is None
+
+
+def test_calculate_category_records_score():
+    game = Game()
+    game.d = [1, 1, 4, 3, 5]
+    game.calculate_category("Ones")
+    assert game.sc["Ones"] == 2
+
+
+def test_calculate_category_records_zero_points():
+    game = Game()
+    game.d = [3, 2, 4, 3, 5]
+    game.calculate_category("Ones")
+    assert game.sc["Ones"] == 0
+    assert game.msg == "Ones: 0 points. A sacrifice."
+
+
+def test_calculate_category_gives_correct_message():
+    game = Game()
+    game.d = [1, 1, 4, 3, 5]
+    game.calculate_category("Ones")
+    assert game.msg == "Ones: 2 points."
+
+
+def test_if_game_has_not_ended():
+    game = Game()
+    game.turn = 15
+    assert not game.check_end()
+
+
+def test_if_game_has_ended():
+    game = Game()
+    game.turn = 16
+    assert game.check_end()
+
+
+def test_calculation_of_uppersection():
+    scorecard = {
+        "Ones": 2,
+        "Twos": 4,
+        "Threes": 6,
+        "Fours": 8,
+        "Fives": 10,
+        "Sixes": 12,
+    }
+
+    cats = ["Ones", "Twos", "Threes", "Fours", "Fives", "Sixes"]
+    game = Game(scorecard=scorecard)
+    result = game.calculate_uppersection(cats)
+    assert result == 42
+
+
+def test_calculation_of_total_points():
+    scorecard = {
+        "Ones": 1,
+        "Twos": 4,
+        "Threes": None,
+        "Fours": None,
+        "Fives": None,
+        "Sixes": None,
+        "One pair": None,
+        "Two pairs": None,
+        "Three of a kind": 15,
+        "Four of a kind": None,
+        "Small straight": None,
+        "Large straight": None,
+        "Full house": None,
+        "Chance": 20,
+        "Yatzy": None,
+    }
+
+    game = Game(scorecard=scorecard)
+    result = game.calculate_total()
+    assert result == 40
+
+
+def test_bonus_requires_63_points_or_more():
+    game = Game()
+    assert not game.check_bonus(62)
+    assert game.check_bonus(63)
+    assert game.check_bonus(64)
+
+
+def test_get_bonus_adds_50_points():
+    game = Game()
+    result = game.get_bonus(150)
+    assert result == 200
