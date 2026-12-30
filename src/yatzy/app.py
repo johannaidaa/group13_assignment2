@@ -150,7 +150,15 @@ class YatzyApp(App):
         tabular = self.query_one(DataTable)
         row = tabular.cursor_row
         # the rows Sum and Bonus are between the sections
-        result = self.game.check_category(row, categories)
+        category = ""
+        if row < 6:
+            category = categories[row]
+        elif row == 6 or row == 7 or row == 17:
+            self.game.msg = "Choose a category, not a sum."
+            return
+        else:
+            category = categories[row - 2]
+        result = self.game.check_category(category)
         self.show()
 
         if result is None:
