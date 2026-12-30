@@ -90,8 +90,9 @@ class Game:
 
     def calculate_total(self):
         total = 0
-        for category in self.sc:
-            total = total + self.sc[category]
+        for points in self.sc.values():
+            if points is not None:
+                total += points
         return total
 
     def check_bonus(self, u):
