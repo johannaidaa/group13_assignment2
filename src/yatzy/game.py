@@ -1,13 +1,16 @@
 import random
+
 from yatzy.scoring import calc
 
+
 class Game:
-    def __init__(self):
+    def __init__(self, rng=random, scorecard=None):
         super().__init__()
+        self.rng = rng
         self.d = [0, 0, 0, 0, 0]
         self.h = [False, False, False, False, False]
         self.r = 3
-        self.sc = {}
+        self.sc = scorecard or {}
         self.turn = 1
         self.msg = ""
 
@@ -19,16 +22,16 @@ class Game:
         self.turn = 1
         self.msg = "A new game. Press space to roll the dice."
 
-    def action_roll(self): # Rolling.
+    def action_roll(self):  # Rolling.
         if self.r == 0:
             self.msg = "No rolls left: choose a category and press enter."
             # show()
             return
         if self.turn > 15:
             return
-        for i in range(5):
-            if not self.h[i]:
-                self.d[i] = random.randint(1, 6)
+        for die_index in range(5):
+            if not self.h[die_index]:
+                self.d[die_index] = self.rng.randint(1, 6)
         self.r = self.r - 1
         if self.r == 0:
             self.msg = "Choose a category and press enter."
@@ -36,7 +39,7 @@ class Game:
             self.msg = "Hold dice with 1-5 and roll again, or score."
         # show()
 
-    def action_hold(self, i): # Holding
+    def action_hold(self, i):  # Holding
         # you can only hold after the first roll
         if self.r == 3:
             self.msg = "Roll the dice first."
@@ -47,29 +50,28 @@ class Game:
             self.msg = ""
 
     def check_category(self, row, cats):
-        c = cats[0]
         if row < 6:
-            c = cats[row]
+            category = cats[row]
         elif row == 6 or row == 7 or row == 17:
             self.msg = "Choose a category, not a sum."
             return
         else:
-            c = cats[row - 2]
+            category = cats[row - 2]
         if self.r == 3:
             self.msg = "Roll the dice first."
             return
-        if c in self.sc:
-            self.msg = c + " is already used. Choose another category."
+        if category in self.sc and self.sc[category] is not None:
+            self.msg = category + " is already used. Choose another category."
             return
-        return c
+        return category
 
     def calculate_category(self, c):
-        p = calc(c, self.d)
-        self.sc[c] = p
-        if p == 0:
+        points = calc(c, self.d)
+        self.sc[c] = points
+        if points == 0:
             self.msg = c + ": 0 points. A sacrifice."
         else:
-            self.msg = c + ": " + str(p) + " points."
+            self.msg = c + ": " + str(points) + " points."
 
     def new_turn(self):
         self.turn = self.turn + 1
@@ -81,16 +83,17 @@ class Game:
         return self.turn > 15
 
     def calculate_uppersection(self, cats):
-        u = 0 # u = uppersection.
-        for x in cats[:6]:
-            u = u + self.sc[x]
-        return u
+        upper_total = 0
+        for category in cats[:6]:
+            upper_total = upper_total + self.sc[category]
+        return upper_total
 
     def calculate_total(self):
-        tot = 0
-        for x in self.sc:
-            tot = tot + self.sc[x]
-        return tot
+        total = 0
+        for points in self.sc.values():
+            if points is not None:
+                total += points
+        return total
 
     def check_bonus(self, u):
         return u >= 63
