@@ -1,5 +1,7 @@
 import random
 
+import pytest
+
 from yatzy.game import Game
 
 
@@ -290,3 +292,28 @@ def test_calculation_of_uppersection():
     game = Game(scorecard=scorecard)
     result = game.calculate_uppersection(cats)
     assert result == 42
+
+
+@pytest.mark.xfail(strict=True, reason="calculate_total does not handle None values yet")
+def test_calculation_of_total_points():
+    scorecard = {
+        "Ones": 1,
+        "Twos": 4,
+        "Threes": None,
+        "Fours": None,
+        "Fives": None,
+        "Sixes": None,
+        "One pair": None,
+        "Two pairs": None,
+        "Three of a kind": 15,
+        "Four of a kind": None,
+        "Small straight": None,
+        "Large straight": None,
+        "Full house": None,
+        "Chance": 20,
+        "Yatzy": None,
+    }
+
+    game = Game(scorecard=scorecard)
+    result = game.calculate_total()
+    assert result == 40
