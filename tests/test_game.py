@@ -315,3 +315,10 @@ def test_calculation_of_total_points():
     game = Game(scorecard=scorecard)
     result = game.calculate_total()
     assert result == 40
+
+
+def test_bonus_requires_63_points_or_more():
+    game = Game()
+    assert not game.check_bonus(62)
+    assert game.check_bonus(63)
+    assert game.check_bonus(64)
