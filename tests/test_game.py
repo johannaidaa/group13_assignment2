@@ -276,6 +276,7 @@ def test_if_game_has_ended():
     game.turn = 16
     assert game.check_end()
 
+
 def test_calculation_of_uppersection():
     scorecard = {
         "Ones": 2,
@@ -284,13 +285,12 @@ def test_calculation_of_uppersection():
         "Fours": 8,
         "Fives": 10,
         "Sixes": 12,
-        }
+    }
 
     cats = ["Ones", "Twos", "Threes", "Fours", "Fives", "Sixes"]
     game = Game(scorecard=scorecard)
     result = game.calculate_uppersection(cats)
     assert result == 42
-
 
 
 def test_calculation_of_total_points():
@@ -322,3 +322,9 @@ def test_bonus_requires_63_points_or_more():
     assert not game.check_bonus(62)
     assert game.check_bonus(63)
     assert game.check_bonus(64)
+
+
+def test_get_bonus_adds_50_points():
+    game = Game()
+    result = game.get_bonus(150)
+    assert result == 200
