@@ -275,3 +275,18 @@ def test_if_game_has_ended():
     game = Game()
     game.turn = 16
     assert game.check_end()
+
+def test_calculation_of_uppersection():
+    scorecard = {
+        "Ones": 2,
+        "Twos": 4,
+        "Threes": 6,
+        "Fours": 8,
+        "Fives": 10,
+        "Sixes": 12,
+        }
+
+    cats = ["Ones", "Twos", "Threes", "Fours", "Fives", "Sixes"]
+    game = Game(scorecard=scorecard)
+    result = game.calculate_uppersection(cats)
+    assert result == 42
