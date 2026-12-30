@@ -241,3 +241,10 @@ def test_cannot_pick_category_before_rolling():
     game = Game(scorecard=scorecard)
     game.r = 3
     assert game.check_category(1, cats) is None
+
+
+def test_calculate_category_records_score():
+    game = Game()
+    game.d = [1, 1, 4, 3, 5]
+    game.calculate_category("Ones")
+    assert game.sc["Ones"] == 2
