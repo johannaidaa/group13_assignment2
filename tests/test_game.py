@@ -263,3 +263,9 @@ def test_calculate_category_gives_correct_message():
     game.d = [1, 1, 4, 3, 5]
     game.calculate_category("Ones")
     assert game.msg == "Ones: 2 points."
+
+
+def test_if_game_end():
+    game = Game()
+    game.turn = 15
+    assert not game.check_end()
