@@ -13,26 +13,28 @@ def calc(category, dice):  # noqa: C901
         "Sixes": 6
     }
 
+    lower_section_functions = {
+        "One pair": one_pair_calc,
+        "Two pairs": two_pairs_calc,
+        "Three of a kind": three_of_a_kind_calc,
+        "Four of a kind": four_of_a_kind_calc,
+        "Small straight": small_straight_calc,
+        "Large straight": large_straight_calc,
+        "Full house": full_house_calc,
+        "Chance": chance_calc,
+        "Yatzy": yatzy_calc
+    }
+
     if category in upper_section:
         return upper_section_calc(category, dice_counts, upper_section)
-    elif category == "One pair":
-        return one_pair_calc(dice_counts)
-    elif category == "Two pairs":
-        return two_pairs_calc(dice_counts)
-    elif category == "Three of a kind":
-        return three_of_a_kind_calc(dice_counts)
-    elif category == "Four of a kind":
-        return four_of_a_kind_calc(dice_counts)
-    elif category == "Small straight":
-        return small_straight_calc(dice_counts)
-    elif category == "Large straight":
-        return large_straight_calc(dice_counts)
-    elif category == "Full house":
-        return full_house_calc(dice_counts, dice)
-    elif category == "Chance":
-        return chance_calc(dice)
-    elif category == "Yatzy":
-        return yatzy_calc(dice_counts)
+
+    if category in lower_section_functions:
+        if category == "Full house":
+            return lower_section_functions[category](dice_counts, dice)
+        if category == "Chance":
+            return lower_section_functions[category](dice)
+
+        return lower_section_functions[category](dice_counts)
     
 def upper_section_calc(category, dice_counts, upper_section):
     value = upper_section[category]
