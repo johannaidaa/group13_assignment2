@@ -216,7 +216,7 @@ def test_cannot_pick_used_category():
     game.r = 2
     assert game.check_category("Twos") is None
 
-@pytest.mark.xfail(strict=True, reason="Test failing after refactoring method it tests")
+
 def test_cannot_pick_category_before_rolling():
     scorecard = {
         "Ones": 3,
@@ -236,10 +236,9 @@ def test_cannot_pick_category_before_rolling():
         "Yatzy": None,
     }
 
-    cats = ["Ones", "Twos", "Threes", "Fours", "Fives", "Sixes"]
     game = Game(scorecard=scorecard)
     game.r = 3
-    assert game.check_category(1, cats) is None
+    assert game.check_category("Threes") is None
 
 
 def test_calculate_category_records_score():
