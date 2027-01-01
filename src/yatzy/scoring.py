@@ -1,22 +1,20 @@
 def calc(category, dice):  # noqa: C901
     # Count the dice, starting from index 0 (unused).
     dice_counts = [0, 0, 0, 0, 0, 0, 0]
-
-    upper_section = {
-    "Ones": 1,
-    "Twos": 2,
-    "Threes": 3,
-    "Fours": 4,
-    "Fives": 5,
-    "Sixes": 6
-    }
-
     for die in dice:
         dice_counts[die] = dice_counts[die] + 1
-    if category in upper_section:
-        value = upper_section[category]
-        return dice_counts[value] * value
+    
+    upper_section = {
+        "Ones": 1,
+        "Twos": 2,
+        "Threes": 3,
+        "Fours": 4,
+        "Fives": 5,
+        "Sixes": 6
+    }
 
+    if category in upper_section:
+        return upper_section_calc(category, dice_counts, upper_section)
     elif category == "One pair":
         for v in range(1, 7):
             if dice_counts[v] >= 2:
@@ -60,3 +58,7 @@ def calc(category, dice):  # noqa: C901
         if 5 in dice_counts:
             return 50
         return 0
+
+def upper_section_calc(category, dice_counts, upper_section):
+    value = upper_section[category]
+    return dice_counts[value] * value
