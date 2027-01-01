@@ -334,3 +334,9 @@ def test_get_dice_returns_the_game_dice():
     game = Game()
 
     assert game.get_dice() == [0, 0, 0, 0, 0]
+
+
+def test_get_held_dice_returns_held_state():
+    game = Game()
+
+    assert game.get_held_dice() == [False, False, False, False, False]
