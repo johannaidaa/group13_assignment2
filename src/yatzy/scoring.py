@@ -16,29 +16,29 @@ def calc(category, dice):  # noqa: C901
     if category in upper_section:
         return upper_section_calc(category, dice_counts, upper_section)
     elif category == "One pair":
-        for v in range(1, 7):
-            if dice_counts[v] >= 2:
-                return v * 2
+        for dice_value in range(1, 7):
+            if dice_counts[dice_value] >= 2:
+                return dice_value * 2
         return 0
     elif category == "Two pairs":
         pairs = []
-        for v in range(1, 7):
-            if dice_counts[v] >= 2:
-                pairs.append(v)
-            if dice_counts[v] >= 4:
-                pairs.append(v)
+        for dice_value in range(1, 7):
+            if dice_counts[dice_value] >= 2:
+                pairs.append(dice_value)
+            if dice_counts[dice_value] >= 4:
+                pairs.append(dice_value)
         if len(pairs) >= 2:
             return pairs[-1] * 2 + pairs[-2] * 2
         return 0
     elif category == "Three of a kind":
-        for v in range(6, 0, -1):
-            if dice_counts[v] >= 3:
-                return v * 3
+        for dice_value in range(6, 0, -1):
+            if dice_counts[dice_value] >= 3:
+                return dice_value * 3
         return 0
     elif category == "Four of a kind":
-        for v in range(6, 0, -1):
-            if dice_counts[v] >= 4:
-                return v * 4
+        for dice_value in range(6, 0, -1):
+            if dice_counts[dice_value] >= 4:
+                return dice_value * 4
         return 0
     elif category == "Small straight":
         if dice_counts[1] == 1 and dice_counts[2] == 1 and dice_counts[3] == 1 and dice_counts[4] == 1 and dice_counts[5] == 1:
