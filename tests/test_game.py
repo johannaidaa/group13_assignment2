@@ -354,3 +354,10 @@ def test_get_rolls_left_returns_number_of_rolls_remaining():
     game.r = 2
 
     assert game.get_rolls_left() == 2
+
+
+def test_get_turn_returns_current_turn():
+    game = Game()
+    game.turn = 4
+
+    assert game.get_turn() == 4

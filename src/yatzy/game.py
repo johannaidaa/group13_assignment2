@@ -112,3 +112,6 @@ class Game:
 
     def get_rolls_left(self):
         return self.r
+
+    def get_turn(self):
+        return self.turn
