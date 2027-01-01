@@ -106,3 +106,6 @@ class Game:
 
     def get_held_dice(self):
         return self.h
+
+    def get_scorecard(self):
+        return self.sc

@@ -340,3 +340,10 @@ def test_get_held_dice_returns_held_state():
     game = Game()
 
     assert game.get_held_dice() == [False, False, False, False, False]
+
+
+def test_get_scorecard_returns_the_game_scorecard():
+    scorecard = {"Ones": 3}
+    game = Game(scorecard=scorecard)
+
+    assert game.get_scorecard() == scorecard
