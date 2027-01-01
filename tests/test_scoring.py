@@ -42,7 +42,7 @@ from yatzy.scoring import calc
 
     ("Full house", [5, 5, 6, 6, 6], 28),
     ("Full house", [1, 2, 3, 4, 5], 0),
-    # ("Full house", [1, 1, 1, 1, 1], 0),
+    ("Full house", [1, 1, 1, 1, 1], 0),
 
     ("Chance", [1, 2, 3, 4, 5], 15),
     ("Chance", [6, 6, 6, 6, 6], 30),
@@ -55,7 +55,3 @@ from yatzy.scoring import calc
 
 def test_calc(category, dice, expected):
     assert calc(category, dice) == expected
-
-@pytest.mark.xfail(strict=True, reason="Five of a kind is not a full house.")
-def test_full_house_five_of_a_kind():
-    assert calc("Full house", [1, 1, 1, 1, 1]) == 0
