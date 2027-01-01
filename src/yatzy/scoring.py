@@ -16,7 +16,7 @@ def calc(category, dice):  # noqa: C901
     if category in upper_section:
         return upper_section_calc(category, dice_counts, upper_section)
     elif category == "One pair":
-        for dice_value in range(1, 7):
+        for dice_value in range(6, 0, -1):
             if dice_counts[dice_value] >= 2:
                 return dice_value * 2
         return 0
