@@ -36,9 +36,11 @@ from yatzy.scoring import calc
 
     ("Small straight", [1, 2, 3, 4, 5], 15),
     ("Small straight", [2, 3, 4, 5, 6], 0),
+    ("Small straight", [1, 1, 3, 4, 5], 0),
 
     ("Large straight", [2, 3, 4, 5, 6], 20),
     ("Large straight", [1, 2, 3, 4, 5], 0),
+    ("Large straight", [2, 2, 4, 5, 6], 0),
 
     ("Full house", [5, 5, 6, 6, 6], 28),
     ("Full house", [1, 2, 3, 4, 5], 0),

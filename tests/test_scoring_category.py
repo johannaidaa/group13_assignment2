@@ -103,6 +103,13 @@ def test_full_house_scores_only_full_house(play):
     assert screen.scores["Total"] == "13"
     assert screen.status == "Full house: 13 points."
 
+def test_full_house_scores_zero_when_five_of_a_kind(play):
+    screen = play([1, 1, 1, 1, 1], roll() + choose("Full house"))
+
+    assert screen.scores["Full house"] == "0"
+    assert screen.scores["Total"] == "0"
+    assert screen.status == "Full house: 0 points. A sacrifice."
+
 # The Chance category test is in tests/test_characterisation.py
 
 def test_yatzy_scores_only_yatzy(play):
