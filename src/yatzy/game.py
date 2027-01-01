@@ -115,3 +115,6 @@ class Game:
 
     def get_turn(self):
         return self.turn
+
+    def get_message(self):
+        return self.msg

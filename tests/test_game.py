@@ -361,3 +361,10 @@ def test_get_turn_returns_current_turn():
     game.turn = 4
 
     assert game.get_turn() == 4
+
+
+def test_get_message_returns_current_message():
+    game = Game()
+    game.msg = "Roll the dice first."
+
+    assert game.get_message() == "Roll the dice first."
