@@ -1,9 +1,9 @@
-def calc(category, dice):  # noqa: C901
+def calc(category, dice):
     # Count the dice, starting from index 0 (unused).
     dice_counts = [0, 0, 0, 0, 0, 0, 0]
     for die in dice:
         dice_counts[die] = dice_counts[die] + 1
-    
+
     upper_section = {
         "Ones": 1,
         "Twos": 2,
@@ -35,7 +35,7 @@ def calc(category, dice):  # noqa: C901
             return lower_section_functions[category](dice)
 
         return lower_section_functions[category](dice_counts)
-    
+
 def upper_section_calc(category, dice_counts, upper_section):
     value = upper_section[category]
     return dice_counts[value] * value
