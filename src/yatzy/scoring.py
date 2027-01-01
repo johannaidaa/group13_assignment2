@@ -49,7 +49,7 @@ def calc(category, dice):  # noqa: C901
             return 20
         return 0
     elif category == "Full house":
-        if 3 in dice_counts and 2 in dice_counts or 5 in dice_counts:
+        if 3 in dice_counts and 2 in dice_counts:
             return sum(dice)
         return 0
     elif category == "Chance":
