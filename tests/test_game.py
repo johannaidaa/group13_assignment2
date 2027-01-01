@@ -192,7 +192,7 @@ def test_can_pick_category_from_empty_scorecard():
 
     assert game.check_category("Ones") == "Ones"
 
-@pytest.mark.xfail(strict=True, reason="Test failing after refactoring method it tests")
+
 def test_cannot_pick_used_category():
     scorecard = {
         "Ones": 3,
@@ -212,10 +212,9 @@ def test_cannot_pick_used_category():
         "Yatzy": None,
     }
 
-    cats = ["Ones", "Twos", "Threes", "Fours", "Fives", "Sixes"]
     game = Game(scorecard=scorecard)
     game.r = 2
-    assert game.check_category(1, cats) is None
+    assert game.check_category("Twos") is None
 
 @pytest.mark.xfail(strict=True, reason="Test failing after refactoring method it tests")
 def test_cannot_pick_category_before_rolling():
