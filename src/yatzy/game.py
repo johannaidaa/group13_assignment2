@@ -109,3 +109,6 @@ class Game:
 
     def get_scorecard(self):
         return self.sc
+
+    def get_rolls_left(self):
+        return self.r

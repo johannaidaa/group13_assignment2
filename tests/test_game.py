@@ -347,3 +347,10 @@ def test_get_scorecard_returns_the_game_scorecard():
     game = Game(scorecard=scorecard)
 
     assert game.get_scorecard() == scorecard
+
+
+def test_get_rolls_left_returns_number_of_rolls_remaining():
+    game = Game()
+    game.r = 2
+
+    assert game.get_rolls_left() == 2
