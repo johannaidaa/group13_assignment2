@@ -22,10 +22,7 @@ def calc(category, dice):  # noqa: C901
     elif category == "Three of a kind":
         return three_of_a_kind_calc(dice_counts)
     elif category == "Four of a kind":
-        for dice_value in range(6, 0, -1):
-            if dice_counts[dice_value] >= 4:
-                return dice_value * 4
-        return 0
+        return four_of_a_kind_calc(dice_counts)
     elif category == "Small straight":
         if dice_counts[1] == 1 and dice_counts[2] == 1 and dice_counts[3] == 1 and dice_counts[4] == 1 and dice_counts[5] == 1:
             return 15
@@ -70,4 +67,10 @@ def three_of_a_kind_calc(dice_counts):
     for dice_value in range(6, 0, -1):
         if dice_counts[dice_value] >= 3:
             return dice_value * 3
+    return 0
+
+def four_of_a_kind_calc(dice_counts):
+    for dice_value in range(6, 0, -1):
+        if dice_counts[dice_value] >= 4:
+            return dice_value * 4
     return 0
