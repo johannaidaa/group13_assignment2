@@ -1,20 +1,22 @@
-def calc(category, d):  # noqa: C901
+def calc(category, dice):  # noqa: C901
     # count the dice
     n = [0, 0, 0, 0, 0, 0, 0]
-    for x in d:
-        n[x] = n[x] + 1
-    if category == "Ones":
-        return n[1] * 1
-    elif category == "Twos":
-        return n[2] * 2
-    elif category == "Threes":
-        return n[3] * 3
-    elif category == "Fours":
-        return n[4] * 4
-    elif category == "Fives":
-        return n[5] * 5
-    elif category == "Sixes":
-        return n[6] * 6
+
+    upper_section = {
+    "Ones": 1,
+    "Twos": 2,
+    "Threes": 3,
+    "Fours": 4,
+    "Fives": 5,
+    "Sixes": 6
+    }
+
+    for die in dice:
+        n[die] = n[die] + 1
+    if category in upper_section:
+        value = upper_section[category]
+        return n[value] * value
+
     elif category == "One pair":
         for v in range(1, 7):
             if n[v] >= 2:
@@ -50,10 +52,10 @@ def calc(category, d):  # noqa: C901
         return 0
     elif category == "Full house":
         if 3 in n and 2 in n or 5 in n:
-            return sum(d)
+            return sum(dice)
         return 0
     elif category == "Chance":
-        return sum(d)
+        return sum(dice)
     elif category == "Yatzy":
         if 5 in n:
             return 50
