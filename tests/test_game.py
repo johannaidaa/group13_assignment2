@@ -328,3 +328,9 @@ def test_get_bonus_adds_50_points():
     game = Game()
     result = game.get_bonus(150)
     assert result == 200
+
+
+def test_get_dice_returns_the_game_dice():
+    game = Game()
+
+    assert game.get_dice() == [0, 0, 0, 0, 0]

@@ -100,3 +100,6 @@ class Game:
 
     def get_bonus(self, tot):
         return tot + 50
+
+    def get_dice(self):
+        return self.d
