@@ -100,3 +100,21 @@ class Game:
 
     def get_bonus(self, tot):
         return tot + 50
+
+    def get_dice(self):
+        return self.d
+
+    def get_held_dice(self):
+        return self.h
+
+    def get_scorecard(self):
+        return self.sc
+
+    def get_rolls_left(self):
+        return self.r
+
+    def get_turn(self):
+        return self.turn
+
+    def get_message(self):
+        return self.msg
