@@ -24,9 +24,7 @@ def calc(category, dice):  # noqa: C901
     elif category == "Four of a kind":
         return four_of_a_kind_calc(dice_counts)
     elif category == "Small straight":
-        if dice_counts[1] == 1 and dice_counts[2] == 1 and dice_counts[3] == 1 and dice_counts[4] == 1 and dice_counts[5] == 1:
-            return 15
-        return 0
+        return small_straight_calc(dice_counts)
     elif category == "Large straight":
         if dice_counts[2] == 1 and dice_counts[3] == 1 and dice_counts[4] == 1 and dice_counts[5] == 1 and dice_counts[6] == 1:
             return 20
@@ -73,4 +71,9 @@ def four_of_a_kind_calc(dice_counts):
     for dice_value in range(6, 0, -1):
         if dice_counts[dice_value] >= 4:
             return dice_value * 4
+    return 0
+
+def small_straight_calc(dice_counts):
+    if all(dice_counts[dice_value] == 1 for dice_value in range(1, 6)):
+        return 15
     return 0
