@@ -185,13 +185,12 @@ def test_can_pick_unused_category():
     game.r = 2
     assert game.check_category("Twos") == "Twos"
 
-@pytest.mark.xfail(strict=True, reason="Test failing after refactoring method it tests")
+
 def test_can_pick_category_from_empty_scorecard():
     game = Game()
     game.r = 2
-    cats = ["Ones", "Twos", "Threes", "Fours", "Fives", "Sixes"]
 
-    assert game.check_category(0, cats) == "Ones"
+    assert game.check_category("Ones") == "Ones"
 
 @pytest.mark.xfail(strict=True, reason="Test failing after refactoring method it tests")
 def test_cannot_pick_used_category():
