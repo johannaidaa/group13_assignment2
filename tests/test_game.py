@@ -161,7 +161,7 @@ def test_game_can_start_with_prepared_scorecard():
     game = Game(scorecard=scorecard)
     assert game.sc == scorecard
 
-@pytest.mark.xfail(strict=True, reason="Test failing after refactoring method it tests")
+
 def test_can_pick_unused_category():
     scorecard = {
         "Ones": 3,
@@ -181,10 +181,9 @@ def test_can_pick_unused_category():
         "Yatzy": None,
     }
 
-    cats = ["Ones", "Twos", "Threes", "Fours", "Fives", "Sixes"]
     game = Game(scorecard=scorecard)
     game.r = 2
-    assert game.check_category(1, cats) == "Twos"
+    assert game.check_category("Twos") == "Twos"
 
 @pytest.mark.xfail(strict=True, reason="Test failing after refactoring method it tests")
 def test_can_pick_category_from_empty_scorecard():
