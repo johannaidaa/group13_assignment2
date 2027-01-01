@@ -28,9 +28,7 @@ def calc(category, dice):  # noqa: C901
     elif category == "Large straight":
         return large_straight_calc(dice_counts)
     elif category == "Full house":
-        if 3 in dice_counts and 2 in dice_counts:
-            return sum(dice)
-        return 0
+        return full_house_calc(dice_counts, dice)
     elif category == "Chance":
         return sum(dice)
     elif category == "Yatzy":
@@ -79,4 +77,9 @@ def small_straight_calc(dice_counts):
 def large_straight_calc(dice_counts):
     if all(dice_counts[dice_value] == 1 for dice_value in range(2, 7)):
         return 20
+    return 0
+
+def full_house_calc(dice_counts, dice):
+    if 3 in dice_counts and 2 in dice_counts:
+            return sum(dice)
     return 0
