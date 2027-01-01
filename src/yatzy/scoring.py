@@ -30,7 +30,7 @@ def calc(category, dice):  # noqa: C901
     elif category == "Full house":
         return full_house_calc(dice_counts, dice)
     elif category == "Chance":
-        return sum(dice)
+        return chance_calc(dice)
     elif category == "Yatzy":
         if 5 in dice_counts:
             return 50
@@ -83,3 +83,6 @@ def full_house_calc(dice_counts, dice):
     if 3 in dice_counts and 2 in dice_counts:
             return sum(dice)
     return 0
+
+def chance_calc(dice):
+    return sum(dice)
