@@ -23,7 +23,7 @@ from yatzy.scoring import calc
 
     ("One pair", [1, 1, 3, 4, 5], 2),
     ("One pair", [1, 1, 1, 1, 1], 2),
-    # ("One pair", [1, 1, 2, 2, 3], 4),
+    ("One pair", [1, 1, 2, 2, 3], 4),
 
     ("Two pairs", [1, 1, 2, 2, 4], 6),
     ("Two pairs", [1, 2, 3, 4, 5], 0),
@@ -59,7 +59,3 @@ def test_calc(category, dice, expected):
 @pytest.mark.xfail(strict=True, reason="Five of a kind is not a full house.")
 def test_full_house_five_of_a_kind():
     assert calc("Full house", [1, 1, 1, 1, 1]) == 0
-
-@pytest.mark.xfail(strict=True, reason="One pair shall sum the two dice of the highest pair.")
-def test_one_pair_highest_pair():
-    assert calc("One pair", [1, 1, 2, 2, 3]) == 4
