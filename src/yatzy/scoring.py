@@ -18,15 +18,7 @@ def calc(category, dice):  # noqa: C901
     elif category == "One pair":
         return one_pair_calc(dice_counts)
     elif category == "Two pairs":
-        pairs = []
-        for dice_value in range(1, 7):
-            if dice_counts[dice_value] >= 2:
-                pairs.append(dice_value)
-            if dice_counts[dice_value] >= 4:
-                pairs.append(dice_value)
-        if len(pairs) >= 2:
-            return pairs[-1] * 2 + pairs[-2] * 2
-        return 0
+        return two_pair_calc(dice_counts)
     elif category == "Three of a kind":
         for dice_value in range(6, 0, -1):
             if dice_counts[dice_value] >= 3:
@@ -64,4 +56,15 @@ def one_pair_calc(dice_counts):
     for dice_value in range(6, 0, -1):
         if dice_counts[dice_value] >= 2:
             return dice_value * 2
+    return 0
+
+def two_pair_calc(dice_counts):
+    pairs = []
+    for dice_value in range(1, 7):
+        if dice_counts[dice_value] >= 2:
+            pairs.append(dice_value)
+        if dice_counts[dice_value] >= 4:
+            pairs.append(dice_value)
+    if len(pairs) >= 2:
+        return pairs[-1] * 2 + pairs[-2] * 2
     return 0
