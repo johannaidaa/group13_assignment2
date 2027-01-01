@@ -155,6 +155,7 @@ class YatzyApp(App):
             category = categories[row]
         elif row == 6 or row == 7 or row == 17:
             self.game.msg = "Choose a category, not a sum."
+            self.show()
             return
         else:
             category = categories[row - 2]
