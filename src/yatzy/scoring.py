@@ -32,10 +32,8 @@ def calc(category, dice):  # noqa: C901
     elif category == "Chance":
         return chance_calc(dice)
     elif category == "Yatzy":
-        if 5 in dice_counts:
-            return 50
-        return 0
-
+        return yatzy_calc(dice_counts)
+    
 def upper_section_calc(category, dice_counts, upper_section):
     value = upper_section[category]
     return dice_counts[value] * value
@@ -86,3 +84,8 @@ def full_house_calc(dice_counts, dice):
 
 def chance_calc(dice):
     return sum(dice)
+
+def yatzy_calc(dice_counts):
+    if 5 in dice_counts:
+        return 50
+    return 0
