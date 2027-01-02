@@ -49,14 +49,7 @@ class Game:
             self.h[i] = not self.h[i]
             self.msg = ""
 
-    def check_category(self, row, cats):
-        if row < 6:
-            category = cats[row]
-        elif row == 6 or row == 7 or row == 17:
-            self.msg = "Choose a category, not a sum."
-            return
-        else:
-            category = cats[row - 2]
+    def check_category(self, category):
         if self.r == 3:
             self.msg = "Roll the dice first."
             return

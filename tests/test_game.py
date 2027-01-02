@@ -1,5 +1,7 @@
 import random
 
+import pytest
+
 from yatzy.game import Game
 
 
@@ -179,18 +181,16 @@ def test_can_pick_unused_category():
         "Yatzy": None,
     }
 
-    cats = ["Ones", "Twos", "Threes", "Fours", "Fives", "Sixes"]
     game = Game(scorecard=scorecard)
     game.r = 2
-    assert game.check_category(1, cats) == "Twos"
+    assert game.check_category("Twos") == "Twos"
 
 
 def test_can_pick_category_from_empty_scorecard():
     game = Game()
     game.r = 2
-    cats = ["Ones", "Twos", "Threes", "Fours", "Fives", "Sixes"]
 
-    assert game.check_category(0, cats) == "Ones"
+    assert game.check_category("Ones") == "Ones"
 
 
 def test_cannot_pick_used_category():
@@ -212,10 +212,9 @@ def test_cannot_pick_used_category():
         "Yatzy": None,
     }
 
-    cats = ["Ones", "Twos", "Threes", "Fours", "Fives", "Sixes"]
     game = Game(scorecard=scorecard)
     game.r = 2
-    assert game.check_category(1, cats) is None
+    assert game.check_category("Twos") is None
 
 
 def test_cannot_pick_category_before_rolling():
@@ -237,10 +236,9 @@ def test_cannot_pick_category_before_rolling():
         "Yatzy": None,
     }
 
-    cats = ["Ones", "Twos", "Threes", "Fours", "Fives", "Sixes"]
     game = Game(scorecard=scorecard)
     game.r = 3
-    assert game.check_category(1, cats) is None
+    assert game.check_category("Threes") is None
 
 
 def test_calculate_category_records_score():

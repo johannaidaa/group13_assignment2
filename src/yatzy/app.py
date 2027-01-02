@@ -10,7 +10,7 @@ from yatzy.scoring import calc
 from yatzy.game import Game
 
 # the categories
-cats = [
+categories = [
     "Ones",
     "Twos",
     "Threes",
@@ -56,21 +56,21 @@ class EndScreen(ModalScreen):
 
     def compose(self) -> ComposeResult:
         if self.total >= 300:
-            v = "Outstanding! A score for the wall."
+            verdict = "Outstanding! A score for the wall."
         elif self.total >= 250:
-            v = "Very good! The dice liked you."
+            verdict = "Very good! The dice liked you."
         elif self.total >= 200:
-            v = "Good game."
+            verdict = "Good game."
         elif self.total >= 150:
-            v = "Not bad. The dice were against you."
+            verdict = "Not bad. The dice were against you."
         else:
-            v = "Better luck next time."
-        b = "Bonus: yes, 50 points" if self.bonus else "Bonus: no"
+            verdict = "Better luck next time."
+        bonus = "Bonus: yes, 50 points" if self.bonus else "Bonus: no"
         with Vertical(id="dialog"):
             yield Static("GAME OVER", id="title")
             yield Static(str(self.total), id="final")
-            yield Static("Upper section: " + str(self.upper) + "   " + b, id="details")
-            yield Static(v, id="verdict")
+            yield Static("Upper section: " + str(self.upper) + "   " + bonus, id="details")
+            yield Static(verdict, id="verdict")
             yield Static("[b]n[/b] new game    [b]q[/b] quit", id="keys")
 
     def action_new(self):
@@ -113,19 +113,19 @@ class YatzyApp(App):
         yield Footer()
 
     def on_mount(self): # app.py
-        t = self.query_one(DataTable)
-        t.border_title = "Scorecard"
-        t.add_column("Category", key="cat", width=15)
-        t.add_column("Score", key="score", width=5)
-        t.add_column("Possible", key="possible", width=8)
-        for c in cats[:6]:
-            t.add_row(c, "", "", key=c)
-        t.add_row(Text("Sum", style="bold"), "", "", key="Sum")
-        t.add_row(Text("Bonus", style="bold"), "", "", key="Bonus")
-        for c in cats[6:]:
-            t.add_row(c, "", "", key=c)
-        t.add_row(Text("Total", style="bold"), "", "", key="Total")
-        t.focus()
+        tabular = self.query_one(DataTable)
+        tabular.border_title = "Scorecard"
+        tabular.add_column("Category", key="cat", width=15)
+        tabular.add_column("Score", key="score", width=5)
+        tabular.add_column("Possible", key="possible", width=8)
+        for category in categories[:6]:
+            tabular.add_row(category, "", "", key=category)
+        tabular.add_row(Text("Sum", style="bold"), "", "", key="Sum")
+        tabular.add_row(Text("Bonus", style="bold"), "", "", key="Bonus")
+        for category in categories[6:]:
+            tabular.add_row(category, "", "", key=category)
+        tabular.add_row(Text("Total", style="bold"), "", "", key="Total")
+        tabular.focus()
         self.game.msg = "Press space to roll the dice."
         self.show()
 
@@ -141,16 +141,25 @@ class YatzyApp(App):
         self.game.action_roll()
         self.show()
 
-    def action_hold(self, i):
+    def action_hold(self, number_key):
         # you can only hold after the first roll
-        self.game.action_hold(i)
+        self.game.action_hold(number_key)
         self.show()
 
     def action_score(self):  # noqa: C901
-        t = self.query_one(DataTable)
-        row = t.cursor_row
+        tabular = self.query_one(DataTable)
+        row = tabular.cursor_row
         # the rows Sum and Bonus are between the sections
-        result = self.game.check_category(row, cats)
+        category = ""
+        if row < 6:
+            category = categories[row]
+        elif row == 6 or row == 7 or row == 17:
+            self.game.msg = "Choose a category, not a sum."
+            self.show()
+            return
+        else:
+            category = categories[row - 2]
+        result = self.game.check_category(category)
         self.show()
 
         if result is None:
@@ -165,62 +174,62 @@ class YatzyApp(App):
 
         # checking bonus if turn is over 15 and if it passes the bonus requirements.
         if self.game.check_end():
-            u = self.game.calculate_uppersection(cats)
-            tot = self.game.calculate_total()
+            uppersection = self.game.calculate_uppersection(categories)
+            total = self.game.calculate_total()
 
             # bonus if 63 or more
-            if self.game.check_bonus(u):
-                self.game.get_bonus(tot)
-            self.push_screen(EndScreen(tot, u, u >= 63))
+            if self.game.check_bonus(uppersection):
+                self.game.get_bonus(total)
+            self.push_screen(EndScreen(total, uppersection, uppersection >= 63))
 
     def on_data_table_row_selected(self, event):
         self.action_score()
 
     def show(self):  # noqa: C901, belongs to app.py.
-        for i in range(5):
-            w = self.query_one("#die" + str(i), Static)
+        for die_index in range(5):
+            widget = self.query_one("#die" + str(die_index), Static)
             txt = Text()
-            if self.game.h[i]:
-                st = "bold yellow"
-            elif self.game.d[i] == 0:
-                st = "grey50"
+            if self.game.h[die_index]:
+                style = "bold yellow"
+            elif self.game.d[die_index] == 0:
+                style = "grey50"
             else:
-                st = "bold white"
-            txt.append("╭─────────╮\n", style=st)
-            for line in faces[self.game.d[i]]:
-                txt.append("│" + line + "│\n", style=st)
-            txt.append("╰─────────╯\n", style=st)
-            if self.game.h[i]:
+                style = "bold white"
+            txt.append("╭─────────╮\n", style=style)
+            for line in faces[self.game.d[die_index]]:
+                txt.append("│" + line + "│\n", style=style)
+            txt.append("╰─────────╯\n", style=style)
+            if self.game.h[die_index]:
                 txt.append("   HELD    ", style="bold black on yellow")
             else:
-                txt.append("     " + str(i + 1) + "     ", style="grey50")
-            w.update(txt)
-            w.set_class(self.game.h[i], "held")
-        t = self.query_one(DataTable)
-        u = 0
-        tot = 0
-        for c in cats:
-            if c in self.game.sc:
-                t.update_cell(c, "score", Text(str(self.game.sc[c]), style="bold"))
-                t.update_cell(c, "possible", "")
-                tot = tot + self.game.sc[c]
-                if c in cats[:6]:
-                    u = u + self.game.sc[c]
+                txt.append("     " + str(die_index + 1) + "     ", style="grey50")
+            widget.update(txt)
+            widget.set_class(self.game.h[die_index], "held")
+        tabular = self.query_one(DataTable)
+        uppersection = 0
+        total = 0
+        for category in categories:
+            if category in self.game.sc:
+                tabular.update_cell(category, "score", Text(str(self.game.sc[category]), style="bold"))
+                tabular.update_cell(category, "possible", "")
+                total = total + self.game.sc[category]
+                if category in categories[:6]:
+                    uppersection = uppersection + self.game.sc[category]
             else:
-                t.update_cell(c, "score", "")
+                tabular.update_cell(category, "score", "")
                 if self.game.r < 3:
-                    p = calc(c, self.game.d)
-                    t.update_cell(c, "possible", Text(str(p), style="green" if p > 0 else "grey50"))
+                    p = calc(category, self.game.d)
+                    tabular.update_cell(category, "possible", Text(str(p), style="green" if p > 0 else "grey50"))
                 else:
-                    t.update_cell(c, "possible", "")
-        t.update_cell("Sum", "score", Text(str(u), style="bold"))
-        t.update_cell("Sum", "possible", Text(str(u) + "/63", style="grey50"))
-        if u > 63:
-            t.update_cell("Bonus", "score", Text("50", style="bold green"))
-            tot = tot + 50
+                    tabular.update_cell(category, "possible", "")
+        tabular.update_cell("Sum", "score", Text(str(uppersection), style="bold"))
+        tabular.update_cell("Sum", "possible", Text(str(uppersection) + "/63", style="grey50"))
+        if uppersection > 63:
+            tabular.update_cell("Bonus", "score", Text("50", style="bold green"))
+            total = total + 50
         else:
-            t.update_cell("Bonus", "score", "")
-        t.update_cell("Total", "score", Text(str(tot), style="bold yellow"))
+            tabular.update_cell("Bonus", "score", "")
+        tabular.update_cell("Total", "score", Text(str(total), style="bold yellow"))
         if self.game.turn > 15:
             info = "Game over"
         else:
@@ -235,7 +244,7 @@ class YatzyApp(App):
         self.query_one("#status", Static).update(self.game.msg)
 
     def old_bonus(self):
-        u = 0
-        for c in cats[:6]:
-            u = u + self.sc.get(c, 0)
-        return u >= 63 and 50 or 0
+        uppersection = 0
+        for category in categories[:6]:
+            uppersection = uppersection + self.sc.get(category, 0)
+        return uppersection >= 63 and 50 or 0
