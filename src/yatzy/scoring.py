@@ -1,60 +1,93 @@
-def calc(c, d):  # noqa: C901
-    # count the dice
-    n = [0, 0, 0, 0, 0, 0, 0]
-    for x in d:
-        n[x] = n[x] + 1
-    if c == "Ones":
-        return n[1] * 1
-    elif c == "Twos":
-        return n[2] * 2
-    elif c == "Threes":
-        return n[3] * 3
-    elif c == "Fours":
-        return n[4] * 4
-    elif c == "Fives":
-        return n[5] * 5
-    elif c == "Sixes":
-        return n[6] * 6
-    elif c == "One pair":
-        for v in range(1, 7):
-            if n[v] >= 2:
-                return v * 2
-        return 0
-    elif c == "Two pairs":
-        p = []
-        for v in range(1, 7):
-            if n[v] >= 2:
-                p.append(v)
-            if n[v] >= 4:
-                p.append(v)
-        if len(p) >= 2:
-            return p[-1] * 2 + p[-2] * 2
-        return 0
-    elif c == "Three of a kind":
-        for v in range(6, 0, -1):
-            if n[v] >= 3:
-                return v * 3
-        return 0
-    elif c == "Four of a kind":
-        for v in range(6, 0, -1):
-            if n[v] >= 4:
-                return v * 4
-        return 0
-    elif c == "Small straight":
-        if n[1] == 1 and n[2] == 1 and n[3] == 1 and n[4] == 1 and n[5] == 1:
-            return 15
-        return 0
-    elif c == "Large straight":
-        if n[2] == 1 and n[3] == 1 and n[4] == 1 and n[5] == 1 and n[6] == 1:
-            return 20
-        return 0
-    elif c == "Full house":
-        if 3 in n and 2 in n or 5 in n:
-            return sum(d)
-        return 0
-    elif c == "Chance":
-        return sum(d)
-    elif c == "Yatzy":
-        if 5 in n:
-            return 50
-        return 0
+def calc(category, dice):
+    # Count the dice, starting from index 0 (unused).
+    dice_counts = [0, 0, 0, 0, 0, 0, 0]
+    for die in dice:
+        dice_counts[die] = dice_counts[die] + 1
+
+    upper_section = {
+        "Ones": 1,
+        "Twos": 2,
+        "Threes": 3,
+        "Fours": 4,
+        "Fives": 5,
+        "Sixes": 6
+    }
+
+    lower_section_functions = {
+        "One pair": one_pair_calc,
+        "Two pairs": two_pairs_calc,
+        "Three of a kind": three_of_a_kind_calc,
+        "Four of a kind": four_of_a_kind_calc,
+        "Small straight": small_straight_calc,
+        "Large straight": large_straight_calc,
+        "Full house": full_house_calc,
+        "Chance": chance_calc,
+        "Yatzy": yatzy_calc
+    }
+
+    if category in upper_section:
+        return upper_section_calc(category, dice_counts, upper_section)
+
+    if category in lower_section_functions:
+        if category == "Full house":
+            return lower_section_functions[category](dice_counts, dice)
+        if category == "Chance":
+            return lower_section_functions[category](dice)
+
+        return lower_section_functions[category](dice_counts)
+
+def upper_section_calc(category, dice_counts, upper_section):
+    value = upper_section[category]
+    return dice_counts[value] * value
+
+def one_pair_calc(dice_counts):
+    for dice_value in range(6, 0, -1):
+        if dice_counts[dice_value] >= 2:
+            return dice_value * 2
+    return 0
+
+def two_pairs_calc(dice_counts):
+    pairs = []
+    for dice_value in range(1, 7):
+        if dice_counts[dice_value] >= 2:
+            pairs.append(dice_value)
+        if dice_counts[dice_value] >= 4:
+            pairs.append(dice_value)
+    if len(pairs) >= 2:
+        return pairs[-1] * 2 + pairs[-2] * 2
+    return 0
+
+def three_of_a_kind_calc(dice_counts):
+    for dice_value in range(6, 0, -1):
+        if dice_counts[dice_value] >= 3:
+            return dice_value * 3
+    return 0
+
+def four_of_a_kind_calc(dice_counts):
+    for dice_value in range(6, 0, -1):
+        if dice_counts[dice_value] >= 4:
+            return dice_value * 4
+    return 0
+
+def small_straight_calc(dice_counts):
+    if all(dice_counts[dice_value] == 1 for dice_value in range(1, 6)):
+        return 15
+    return 0
+
+def large_straight_calc(dice_counts):
+    if all(dice_counts[dice_value] == 1 for dice_value in range(2, 7)):
+        return 20
+    return 0
+
+def full_house_calc(dice_counts, dice):
+    if 3 in dice_counts and 2 in dice_counts:
+            return sum(dice)
+    return 0
+
+def chance_calc(dice):
+    return sum(dice)
+
+def yatzy_calc(dice_counts):
+    if 5 in dice_counts:
+        return 50
+    return 0

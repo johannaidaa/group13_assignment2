@@ -53,12 +53,13 @@ def test_one_pair_scores_only_one_pair(play):
     assert screen.status == "One pair: 8 points."
 
 def test_one_pair_with_two_different_pairs(play):
+    # SOLVED
     # Bug: The game should score the highest pair, but it scores the lowest pair instead.
     screen = play([1, 2, 2, 5, 5], roll() + choose("One pair"))
 
-    assert screen.scores["One pair"] == "4"
-    assert screen.scores["Total"] == "4"
-    assert screen.status == "One pair: 4 points."
+    assert screen.scores["One pair"] == "10"
+    assert screen.scores["Total"] == "10"
+    assert screen.status == "One pair: 10 points."
 
 def test_two_pairs_scores_only_two_pairs(play):
     screen = play([1, 2, 2, 5, 5], roll() + choose("Two pairs"))
@@ -101,6 +102,13 @@ def test_full_house_scores_only_full_house(play):
     assert screen.scores["Full house"] == "13"
     assert screen.scores["Total"] == "13"
     assert screen.status == "Full house: 13 points."
+
+def test_full_house_scores_zero_when_five_of_a_kind(play):
+    screen = play([1, 1, 1, 1, 1], roll() + choose("Full house"))
+
+    assert screen.scores["Full house"] == "0"
+    assert screen.scores["Total"] == "0"
+    assert screen.status == "Full house: 0 points. A sacrifice."
 
 # The Chance category test is in tests/test_characterisation.py
 
